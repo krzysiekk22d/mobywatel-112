@@ -12,7 +12,7 @@ body{margin:0;background:#dfe3ec;background:light-dark(#dfe3ec,#0b0c10);color:va
 button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:left}
 small,.mu{color:var(--mu);font-size:13px;font-weight:400}small{display:block}
 h1{font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--mu);margin:0 0 10px;text-align:center}
-.wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;max-width:1320px;margin:0 auto;padding:20px 16px;align-items:start}
+.wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;max-width:1760px;margin:0 auto;padding:20px 16px;align-items:start}
 .tabs{display:none;padding:8px 12px;gap:6px}
 .tabs button{flex:1;height:36px;border-radius:10px;background:var(--cd);font-weight:600;text-align:center;border:1px solid var(--ln)}.tabs .on{background:var(--ac);color:var(--ab);border-color:var(--ac)}
 .dev{position:relative;width:413px}
@@ -48,6 +48,9 @@ h1{font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--mu);margin:0 0
 .ca .gp{background:#0003;margin:0}.ca small{color:#ffffffbb}.ca .bn{background:#fff;color:#a5122b}.ca .bn.g{background:none;color:#fff;border:1px solid #fff8}
 .rw{display:flex;align-items:center;gap:12px;padding:12px 14px}.rw div{flex:1;min-width:0}.rw b{font-weight:500;display:block}
 .lk2{color:var(--rd);font-size:13px}
+.nc{display:flex;flex-direction:column;gap:8px;padding:14px 16px}.nc+.nc{border-top:1px solid var(--ln)}.nc.on{background:color-mix(in srgb,var(--ok) 9%,transparent)}
+.nc .top{display:flex;align-items:center;gap:12px}.nc .top div{flex:1;min-width:0}.nc b{font-weight:600;font-size:16px;display:block}
+.nc p{margin:0;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.nc .row{justify-content:space-between;flex-wrap:nowrap}
 .sw{width:52px;height:32px;border-radius:16px;border:2px solid var(--mu);position:relative;flex:none}
 .sw::after{content:"";position:absolute;top:6px;left:6px;width:16px;height:16px;border-radius:50%;background:var(--mu);transition:.15s}
 .sw.on{background:var(--ac);border-color:var(--ac)}.sw.on::after{top:2px;left:22px;width:24px;height:24px;background:#fff}
@@ -80,23 +83,25 @@ input,textarea,select{width:100%;border:1px solid var(--ln);border-radius:14px;p
 .rb{width:44px;height:44px;border-radius:50%;background:var(--ac);color:var(--ab);display:grid;place-items:center;flex:none}
 .mp{position:relative;width:200px;max-width:100%;height:90px;border-radius:12px;margin-bottom:6px;overflow:hidden;background:linear-gradient(112deg,transparent 44%,#fff 44% 48%,transparent 48%),linear-gradient(24deg,transparent 58%,#fff 58% 61%,transparent 61%),#dfe8d6}
 .pin{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--rd);border:3px solid #fff;box-shadow:0 0 0 9px #e5334b33}
-.mon{width:100%;max-width:860px;margin:0 auto}
-.bz{position:relative;background:#0d0d10;border-radius:18px;padding:14px 14px 28px;box-shadow:0 0 0 1.5px #8a8a92,0 0 0 4px #25252a,0 30px 60px #0007}
-.bz::after{content:"";position:absolute;bottom:10px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2d6cdf}
-.scrn{position:relative;height:680px;border-radius:6px;overflow:hidden;padding:14px 14px 44px;background:linear-gradient(135deg,#1b2a55,#0f1a3d 55%,#2a1b45)}
+.mon{width:1242px;margin:0 auto}
+.bz{position:relative;padding:18px;border:3px solid transparent;border-radius:17px;background:linear-gradient(#08080a,#08080a) padding-box,linear-gradient(150deg,#f7f7f9,#c9cbd0 45%,#9b9ea6) border-box;box-shadow:0 50px 80px -24px #0009,0 16px 28px -10px #0006}
+.bz::after{content:"";position:absolute;top:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2e3a5c,#06070b 70%);box-shadow:0 0 0 1px #1d1d22}
+.scrn{position:relative;height:675px;border-radius:3px;overflow:hidden;padding:42px 40px 28px;background:radial-gradient(70% 90% at 10% 105%,#ff8a5c,transparent 60%),radial-gradient(80% 100% at 92% -10%,#6a7bff,transparent 62%),linear-gradient(135deg,#27358f,#4a2a95 55%,#a13a8c)}
+.scrn::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(115deg,#ffffff1c,transparent 36%)}
 .win{height:100%;display:flex;flex-direction:column;background:var(--bg);border-radius:10px;overflow:hidden;box-shadow:0 8px 30px #0009}
 .wt{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#e9ebf2;background:light-dark(#e9ebf2,#22232b);font-size:12px;color:var(--mu);flex:none}
-.wt i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.wt i+i{background:#febc2e}.wt i+i+i{background:#28c840}.wt span{margin-left:8px}
-.tk{position:absolute;left:0;right:0;bottom:0;height:30px;padding:0 14px;display:flex;justify-content:space-between;align-items:center;background:#070a18cc;color:#cfd6f5;font-size:12px}
+.wt i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.wt i+i{background:#febc2e}.wt i+i+i{background:#28c840}.wt span{flex:1;text-align:center;margin:0 42px 0 0}
+.tk{position:absolute;left:0;right:0;top:0;height:26px;padding:0 16px;display:flex;justify-content:space-between;align-items:center;background:#0b0f2a8c;color:#fff;font-size:13px;font-weight:500;z-index:4}
 .oc{flex:1;overflow:auto;scrollbar-width:thin}
-.neck{width:120px;height:64px;margin:0 auto;background:linear-gradient(90deg,#2a2a30,#5b5b64,#2a2a30);clip-path:polygon(14% 0,86% 0,100% 100%,0 100%)}
-.base{width:280px;height:12px;margin:0 auto;border-radius:6px 6px 14px 14px;background:linear-gradient(#5f5f68,#2b2b31);box-shadow:0 12px 24px #0005}
+.neck{width:176px;height:128px;margin:-2px auto 0;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#b4b6bc,#e2e3e7 14%,#e8e9ec 86%,#b4b6bc);box-shadow:inset 0 16px 16px -10px #0007}
+.base{width:300px;height:14px;margin:0 auto;border-radius:3px 3px 12px 12px;background:linear-gradient(#eceef0,#b4b6bc);box-shadow:0 24px 26px -8px #0006}
 .oh{background:#0f1a3d;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;font-weight:700}
 .ob{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.col{display:flex;flex-direction:column;gap:12px;min-width:0}.full{grid-column:1/-1}
 .oc .vt{position:relative;margin-top:10px;height:190px;border-radius:12px;overflow:hidden}.oc .bd{top:8px;left:8px}
+@media(min-width:901px) and (max-width:1279px){.wrap{grid-template-columns:1fr;gap:0}.tabs{display:flex;max-width:420px;margin:0 auto}.pane{display:none}.pane.on{display:block}.dev{margin:0 auto}}
 @media(max-width:900px){.wrap{grid-template-columns:1fr;padding:0;gap:0}.tabs{display:flex}.pane{display:none}.pane.on{display:block}h1,.phone::before,.phone::after,.dev::before,.dev::after,.sb{display:none}
 .phone{width:100%;height:calc(100dvh - 52px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border:0;border-radius:0;box-shadow:none}
-.ob{grid-template-columns:1fr}.oc{border-radius:0;border:0}.lv .bd{top:16px}.hn{top:8px}.dev{width:100%}.nv{padding-bottom:12px}.scr{padding-bottom:12px}.bz{padding:0;background:none;border-radius:0;box-shadow:none}.bz::after,.neck,.base,.tk,.wt{display:none}.scrn{height:auto;padding:0;background:none;border-radius:0;overflow:visible}.win{height:auto;display:block;border-radius:0;box-shadow:none;overflow:visible}.oc{overflow:visible}}
+.ob{grid-template-columns:1fr}.oc{border-radius:0;border:0}.lv .bd{top:16px}.hn{top:8px}.dev{width:100%}.nv{padding-bottom:12px}.scr{padding-bottom:12px}.mon{width:100%}.bz{padding:0;border:0;background:none;border-radius:0;box-shadow:none}.bz::after,.scrn::after,.neck,.base,.tk,.wt{display:none}.scrn{height:auto;padding:0;background:none;border-radius:0;overflow:visible}.win{height:auto;display:block;border-radius:0;box-shadow:none;overflow:visible}.oc{overflow:visible}}
 </style></head><body>
 <div class="tabs"><button class="on" data-a="pn" data-v="p">Telefon</button><button data-a="pn" data-v="o">Dyspozytor 112</button></div>
 <div class="wrap">
@@ -112,9 +117,10 @@ const H=36e5,MED={g:'A Rh+',a:'penicylina',c:'cukrzyca typu 1',l:'insulina',k:'J
 const medl=(m=MED)=>[['Grupa krwi',m.g],['Alergie',m.a],['Choroby przewlekłe',m.c],['Przyjmowane leki',m.l],['Kontakt ICE',m.k]].map(([a,b])=>[a,esc(b)||'—']);
 const BG=['0 Rh−','0 Rh+','A Rh−','A Rh+','B Rh−','B Rh+','AB Rh−','AB Rh+','nie wiem'];
 
-const S={scr:'docs',edit:0,h:[],phone:'+48 600 123 456',loc:1,med:1,nid:2,call:null,chat:[],push:0,vid:0,pos:null,stream:null,tt:'',
+const S={scr:'docs',edit:0,h:[],phone:'+48 600 123 456',loc:1,med:1,nid:3,call:null,chat:[],push:0,vid:0,pos:null,stream:null,tt:'',
 form:{t:'',x:'',m:'once',h:3,err:0},
-notes:[{id:1,t:'Randka – Kraków',x:'Spotkanie z Adamem N. (ok. 29 lat, brunet, wysoki), poznany przez aplikację randkową. Mieszka przy ul. Sieleckiej w Krakowie. Idę do jego mieszkania, planowany powrót ok. 23:30.',m:'multi',h:3,until:Date.now()+3*H,on:1}]};
+notes:[{id:1,t:'Randka – Kraków',x:'Spotkanie z Adamem N. (ok. 29 lat, brunet, wysoki), poznany przez aplikację randkową. Mieszka przy ul. Sieleckiej w Krakowie. Idę do jego mieszkania, planowany powrót ok. 23:30.',m:'multi',h:3,until:Date.now()+3*H,on:1},
+{id:2,t:'Uber do domu',x:'Jadę Uberem z ul. Warszawskiej na Krakowską. Kierowca: Marek, biała Skoda, KR 4821A. Planowany przyjazd ok. 23:15.',m:'multi',h:1,until:0,on:0}]};
 const isOn=n=>n.on&&n.until>Date.now();
 const hm=t=>new Date(t).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
 const left=n=>{const m=Math.max(1,Math.round((n.until-Date.now())/6e4));return m>=60?Math.floor(m/60)+' godz.'+(m%60?' '+m%60+' min':''):m+' min'};
@@ -135,10 +141,12 @@ search:()=>hd('Szukaj')+STUB,
 more:()=>`${hd('Więcej')}<div class="sh">Twoje dane</div><div class="gp">${li('user','Dane kontaktowe','x','var(--tx)')}${li('doc','Dane adresu zameldowania','x','var(--tx)')}${li('user','Dane paszportowe','x','var(--tx)')}${li('heart','Dane medyczne<span class="nw">NOWE</span>','med','var(--tx)')}</div><div class="sh">Ustawienia</div><div class="gp">${li('shield','Zmień hasło','x','var(--tx)')}${li('bell','Powiadomienia','x','var(--tx)')}</div>`,
 hub:()=>{const a=S.notes.filter(isOn);return `${bar('Pomoc 112')}
 <div class="ca"><b style="font-size:19px">Zgłoszenie alarmowe</b><div class="gp">${rw('Notatka bezpieczeństwa',a.length?esc(a.map(n=>n.t).join(', ')):'brak aktywnej notatki')}${rw('Lokalizacja','dyspozytor może ją pobrać',sw(S.loc,'tl'))}${rw('Dane medyczne','powiązane z numerem',sw(S.med,'tm'))}</div><button class="bn" data-a="inc" data-v="call">${I('phone')} Zadzwoń na 112</button><button class="bn g" data-a="inc" data-v="chat">${I('chat')} Napisz do 112 (cicho)</button><small>Gdy nie możesz mówić, napisz do dyspozytora. Lokalizacja zostanie wysłana od razu.</small></div>
-<div class="sh">Notatki bezpieczeństwa</div><div class="gp">${S.notes.map(n=>`<div class="rw"><div><b>${esc(n.t)}</b><small>${n.m=='once'?'Jednorazowa':'Wielokrotna'} · ${isOn(n)?'aktywna jeszcze '+left(n):'nieaktywna'} · <button class="lk2" data-a="del" data-v="${n.id}">Usuń</button></small></div>${sw(isOn(n),'tg',n.id)}</div>`).join('')}<button class="li" data-a="go" data-v="nn"><span style="color:var(--ac)">${I('plus',26)}</span><div><b style="color:var(--ac)">Nowa notatka</b></div></button></div>
+<div class="gp" style="margin-top:14px">${li('doc','Notatki bezpieczeństwa','notes','var(--ac)','Aktywne: '+a.length+' z '+S.notes.length)}</div>
 <div class="sh">Numer powiązany z 112</div><div class="gp pd"><input id="pn" value="${esc(S.phone)}"><small style="margin-top:6px">Dzwoniąc na 112 z tego numeru, dyspozytor od razu zobaczy aktywne notatki i dane medyczne.</small></div>
 <div class="sh">Dane medyczne</div><div class="gp">${li('heart','Dane medyczne','med','var(--ac)')}</div>
 <small class="pd">Dyspozytor może poprosić o transmisję z kamery. Zawsze zapytamy o zgodę.</small>`},
+notes:()=>{const on=S.notes.filter(isOn),off=S.notes.filter(n=>!isOn(n)),nc=n=>`<div class="nc${isOn(n)?' on':''}"><div class="top"><div><b>${esc(n.t)}</b><small>${n.m=='once'?'Jednorazowa':'Wielokrotna'}</small></div>${sw(isOn(n),'tg',n.id)}</div><p>${esc(n.x)}</p><div class="row">${isOn(n)?`<span class="ch">Aktywna jeszcze ${left(n)}</span>`:`<small>${n.used?'Użyta w zgłoszeniu 112':'Po włączeniu aktywna '+n.h+' godz.'}</small>`}<button class="lk2" data-a="del" data-v="${n.id}">Usuń</button></div></div>`;
+return `${bar('Notatki bezpieczeństwa')}<p class="pd mu" style="padding-bottom:0">Dyspozytor 112 zobaczy aktywne notatki, gdy zadzwonisz lub napiszesz z numeru ${esc(S.phone)}.</p>`+(S.notes.length?`<div class="sh">Aktywne</div>${on.length?`<div class="gp">${on.map(nc).join('')}</div>`:'<p class="mu" style="margin:0 16px">Żadna notatka nie jest teraz aktywna. Dyspozytor niczego nie zobaczy.</p>'}${off.length?`<div class="sh">Zapisane</div><div class="gp">${off.map(nc).join('')}</div>`:''}`:'<p class="pd mu">Nie masz jeszcze notatek. Dodaj pierwszą, np. „Jadę Uberem z ul. Warszawskiej na Krakowską”.</p>')+`<div style="height:56px"></div><button class="fab" style="bottom:22px" data-a="go" data-v="nn">${I('plus',22)} Nowa notatka</button>`},
 nn:()=>`${bar('Nowa notatka')}<div class="pd" style="display:flex;flex-direction:column;gap:12px"><input id="nt" placeholder="Tytuł, np. Jadę Uberem" value="${esc(S.form.t)}"><textarea id="nx" placeholder="Dokąd jedziesz lub idziesz, z kim, jak wygląda ta osoba, numer rejestracyjny…">${esc(S.form.x)}</textarea><small>Rodzaj</small><div class="row">${[['once','Jednorazowa'],['multi','Wielokrotna']].map(([k,l])=>`<button class="cp${S.form.m==k?' on':''}" data-a="fm" data-v="${k}">${l}</button>`).join('')}</div><small>Aktywna przez</small><div class="row">${[1,3,8,24].map(h=>`<button class="cp${S.form.h==h?' on':''}" data-a="fh" data-v="${h}">${h} godz.</button>`).join('')}</div>${S.form.err?'<div class="al">Wpisz tytuł i treść notatki.</div>':''}<button class="bn" data-a="sv">Zapisz i aktywuj</button></div>`,
 med:()=>`${bar('Dane medyczne',S.edit?'':'<button class="lk" style="align-self:center" data-a="medit">Edytuj</button>')}`+(S.edit?`<div class="pd" style="display:flex;flex-direction:column;gap:6px"><small>Grupa krwi</small><select id="mg">${BG.map(x=>`<option${x==MED.g?' selected':''}>${x}</option>`).join('')}</select><small style="margin-top:6px">Alergie</small><input id="ma" value="${esc(MED.a)}"><small style="margin-top:6px">Choroby przewlekłe</small><input id="mc" value="${esc(MED.c)}"><small style="margin-top:6px">Przyjmowane leki</small><input id="ml" value="${esc(MED.l)}"><small style="margin-top:6px">Kontakt ICE (osoba bliska i telefon)</small><input id="mk" value="${esc(MED.k)}"><div class="row" style="margin-top:12px;flex-wrap:nowrap"><button class="bn" data-a="msv">Zapisz</button><button class="bn g" data-a="mcx">Anuluj</button></div></div>`:`<p class="pd mu">Powiązane z numerem ${esc(S.phone)}. Dyspozytor zobaczy je podczas zgłoszenia.</p><div class="gp">${medl().map(([a,b])=>`<div class="rw"><span class="mu" style="width:118px">${a}</span><b style="flex:1">${b}</b></div>`).join('')}</div><div class="gp" style="margin-top:12px">${rw('Udostępniaj podczas zgłoszenia 112','',sw(S.med,'tm'))}</div>`),
 chat:()=>`${bar('Czat z 112')}<div class="scr2">${S.call&&S.call.id?'':'<small>Czat uruchomi się po zgłoszeniu do 112.</small>'}<div class="msgs" id="cm">${msgs('u')}</div><div class="cb"><input id="ci" placeholder="Wiadomość do dyspozytora"><button class="rb" data-a="cs" data-v="u">${I('up')}</button></div><button class="bn g sm" data-a="sl">${I('pin',16)} Wyślij moją lokalizację</button></div>`,
@@ -150,7 +158,7 @@ const nav=sc=>`<nav class="nv">${NV.map(([s,i,l])=>`<button class="ni${sc==s?' o
 
 const SI='<svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" width="3" height="12" rx="1"/></svg><svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1.5 4.5a10 10 0 0 1 14 0M4 7.3a6.3 6.3 0 0 1 9 0"/><circle cx="8.5" cy="10.3" r="1" fill="currentColor" stroke="none"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="19" height="9" rx="2.2" fill="currentColor"/><path d="M24 4.5v4c1-.3 1.8-1.2 1.8-2s-.8-1.7-1.8-2z" fill="currentColor" opacity=".5"/></svg>';
 const clock=()=>{const d=new Date();return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
-function fit(){$('.dev').style.zoom=innerWidth>900?Math.min(1,(innerHeight-90)/872):1}
+function fit(){const W=innerWidth,H=innerHeight,w=W>900,s=W>1279,z=w?Math.min(1,(H-(s?90:142))/872):1;$('.dev').style.zoom=z;$('.mon').style.zoom=w?Math.min(1,(s?Math.min(W,1760)-80-413*z:W-60)/1242,(H-(s?110:150))/860):1}
 function R(){
  const sc=S.scr,c=S.call&&S.call.id,m=NV.some(n=>n[0]==sc);
  $('#pp').innerHTML=sc=='live'?P.live():`<div class="sb"><span>${clock()}</span><span>${SI}</span></div>`
@@ -164,7 +172,7 @@ function R(){
 }
 function O(){
  const c=S.call;let g;
- if(!c)g=`<div class="cd full"><div class="pt">Brak zgłoszeń</div><p class="mu">Zasymuluj połączenie przychodzące na 112:</p><div class="row"><button class="bn sm" data-a="inc" data-v="call">Z numeru ${esc(S.phone)}</button><button class="bn g sm" data-a="inc" data-v="unk">Z innego numeru</button></div></div><div class="cd full"><div class="pt">Jak przejść demo</div><ol class="mu" style="margin:0;padding-left:18px"><li>Na telefonie wejdź w Usługi, sekcja Bezpieczeństwo, „Pomoc 112”.</li><li>Dodaj albo aktywuj notatkę, potem dotknij „Zadzwoń na 112” lub „Napisz do 112”.</li><li>Tutaj poproś o wideo, pobierz lokalizację i napisz na czacie.</li></ol></div>`;
+ if(!c)g=`<div class="cd full"><div class="pt">Brak zgłoszeń</div><p class="mu">Zasymuluj połączenie przychodzące na 112:</p><div class="row"><button class="bn sm" data-a="inc" data-v="call">Z numeru ${esc(S.phone)}</button><button class="bn g sm" data-a="inc" data-v="unk">Z innego numeru</button></div></div><div class="cd full"><div class="pt">Jak przejść demo</div><ol class="mu" style="margin:0;padding-left:18px"><li>Na telefonie wejdź w Usługi, sekcja Bezpieczeństwo, „Pomoc 112”.</li><li>Wejdź w „Notatki bezpieczeństwa”, dodaj albo włącz notatkę, wróć i dotknij „Zadzwoń na 112” lub „Napisz do 112”.</li><li>Tutaj poproś o wideo, pobierz lokalizację i napisz na czacie.</li></ol></div>`;
  else{
   let L=`<div class="cd"><div class="pt">${I('phone',14)} ${c.via=='chat'?'Zgłoszenie czatem (cicho)':'Połączenie głosowe'} · <span id="otm">${mmss(Date.now()-c.t0)}</span></div><b style="font-size:17px">${c.id?'Anna Kowalska':'Osoba nieznana'}</b><div class="mu">${c.unk?'+48 511 222 333 (nieznany)':esc(S.phone)}</div>`
   +(c.id?`<p style="margin:8px 0 0"><span class="ch">✔ Rozpoznano w mObywatelu</span></p><div class="mu" style="margin-top:4px">Dane przekazane za zgodą użytkownika</div>`:`<p>„Czy ma Pani/Pan mObywatela? Proszę podać imię i nazwisko.”</p><div class="row" style="flex-wrap:nowrap"><input id="q" value="Anna Kowalska"><button class="bn sm" data-a="find">Wyszukaj</button></div>${c.err?'<div class="al">Nie znaleziono. Spróbuj: Anna Kowalska</div>':''}`)+`</div>`,Q='';
@@ -177,7 +185,7 @@ function O(){
  }
  $('#op').innerHTML=`<div class="oh"><span>CPR · Stanowisko dyspozytora 112</span><span style="color:#9fb0e6">● dyżur</span></div><div class="ob">${g}</div>`;
 }
-function ident(){const c=S.call;c.id=1;c.notes=S.notes.filter(isOn).map(n=>({...n}));S.notes.forEach(n=>{if(isOn(n)&&n.m=='once')n.on=0});c.med=S.med;c.md={...MED}}
+function ident(){const c=S.call;c.id=1;c.notes=S.notes.filter(isOn).map(n=>({...n}));S.notes.forEach(n=>{if(isOn(n)&&n.m=='once'){n.on=0;n.used=1}});c.med=S.med;c.md={...MED}}
 function camOff(){if(S.stream)S.stream.getTracks().forEach(t=>t.stop());S.stream=null;S.vid=0}
 function pane(v){$('#wp').classList.toggle('on',v=='p');$('#wo').classList.toggle('on',v=='o');document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',(i==0)==(v=='p')))}
 function toast(t){S.tt=t;clearTimeout(S._t);S._t=setTimeout(()=>{S.tt='';R()},2200)}
@@ -188,7 +196,7 @@ const A={
  bk:()=>{S.scr=S.h.pop()||'docs'},
  pn:v=>pane(v),
  stub:()=>toast('Ten ekran istnieje w prawdziwej aplikacji i nie jest częścią prototypu.'),
- tg:v=>{const n=S.notes.find(n=>n.id==v);if(isOn(n))n.on=0;else{n.on=1;n.until=Date.now()+n.h*H}},
+ tg:v=>{const n=S.notes.find(n=>n.id==v);if(isOn(n))n.on=0;else{n.on=1;n.used=0;n.until=Date.now()+n.h*H}},
  del:v=>{S.notes=S.notes.filter(n=>n.id!=v)},
  fm:v=>{S.form.m=v},fh:v=>{S.form.h=+v},
  sv:()=>{const f=S.form;if(!f.t.trim()||!f.x.trim()){f.err=1;return}S.notes.unshift({id:S.nid++,t:f.t.trim(),x:f.x.trim(),m:f.m,h:f.h,until:Date.now()+f.h*H,on:1});S.form={t:'',x:'',m:'once',h:3,err:0};S.scr=S.h.pop()||'hub'},
