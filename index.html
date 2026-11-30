@@ -121,29 +121,28 @@ input,textarea,select{width:100%;border:1px solid var(--ln);border-radius:14px;p
 .cm .bz{padding:10px;border-width:2px;border-radius:14px}.cm .bz::after{top:2px}.cm .wt{display:none}.cm .scrn{height:calc((var(--mw) - 24px)*.75);padding:30px 6px 6px}.cm .ob{grid-template-columns:minmax(0,1fr)}.cm .neck{width:90px;height:44px}.cm .base{width:170px}
 .cm .col{display:contents}.cm .sil .col:first-child>.cd:first-child{order:-2}.cm .sil .cht{order:-1}
 @media(pointer:coarse){input,textarea,select{font-size:16px}}
-#ob{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px));background:#05070fb8}
-#ob[hidden]{display:none}
-.obc{width:100%;max-width:480px;max-height:100%;overflow:auto;background:var(--cd);color:var(--tx);border:1px solid var(--ln);border-radius:20px;padding:22px 24px 18px;box-shadow:0 24px 70px #0008}
-.obd{display:flex;gap:6px;margin:0 0 18px}.obd i{height:4px;flex:1;border-radius:2px;background:var(--ln)}.obd i.on{background:var(--ac)}
-.obc h2{font-size:22px;line-height:1.25;font-weight:600;letter-spacing:-.2px;margin:0 0 10px}
-.obc p,.obc li{font-size:15px;line-height:1.55;margin:0 0 10px}.obc ol{margin:0 0 10px;padding-left:22px}.obc li{margin:0 0 7px}
+#ob{position:fixed;z-index:120;color:var(--tx)}
+#ob[hidden],#tfd[hidden],#tfb[hidden],#tfr[hidden]{display:none}
+#ob.m{inset:0;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+#ob:not(.m){top:50%;transform:translateY(-50%);width:min(420px,calc(100vw - 32px))}
+body.tf-p #ob:not(.m){right:16px}body.tf-o #ob:not(.m){left:16px}
+.obc{width:100%;max-width:480px;max-height:calc(100vh - 32px);overflow:auto;background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:20px 22px 16px;box-shadow:0 24px 70px #0008}
+.obk{margin:0 0 6px;font-size:13px;color:var(--mu)}
+.obd{height:4px;border-radius:2px;background:var(--ln);margin:0 0 14px;overflow:hidden}.obd i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.obc h2{font-size:21px;line-height:1.25;font-weight:600;letter-spacing:-.2px;margin:0 0 10px}
+.obc p,.obc li{font-size:15px;line-height:1.55;margin:0 0 10px}.obc ul{margin:0 0 10px;padding-left:22px}.obc li{margin:0 0 6px}
 .obc .nt{font-size:13px;color:var(--mu)}
-.obf{display:flex;align-items:center;gap:6px;margin-top:14px}.obf .sp{flex:1}
+.obc .tp{padding:9px 12px;border-left:3px solid var(--ac);background:var(--sl);border-radius:0 10px 10px 0;font-size:14px;font-weight:600}
+.obf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}.obf .sp{flex:1}
 .obb{padding:11px 20px;border-radius:14px;font-weight:700;background:var(--ac);color:var(--ab);text-align:center}
 .obb.g{background:none;color:var(--ac);padding:11px 12px;font-weight:600}.obb.m{color:var(--mu)}
 #obo{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:90;padding:10px 14px;border-radius:99px;background:var(--cd);color:var(--ac);border:1px solid var(--ln);font-weight:700;font-size:13px;box-shadow:0 6px 20px #0004}
 #ob button:focus-visible,#obo:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-@media(prefers-reduced-motion:no-preference){.obc{animation:obi .3s ease-out}}@keyframes obi{from{opacity:0;transform:translateY(10px)}}
-#ob.dock{background:none;pointer-events:none;align-items:flex-end;justify-content:flex-end}
-#ob.dock .obc{pointer-events:auto;max-width:440px}
-.obc ul{margin:0 0 10px;padding-left:22px}
-.obc .tp{padding:9px 12px;border-left:3px solid var(--ac);background:var(--sl);border-radius:0 10px 10px 0;font-size:14px}
-.obf{flex-wrap:wrap}
-body.tf-p .phone{outline:3px solid var(--ac);outline-offset:10px}
-body.tf-o .bz{outline:3px solid var(--ac);outline-offset:8px}
-@media(prefers-reduced-motion:no-preference){body.tf-p .phone,body.tf-o .bz{animation:tfp 1.1s ease-out 2}}
-@keyframes tfp{from{outline-color:transparent;outline-offset:0}}
-@media(max-width:1000px){#ob.dock{justify-content:center;padding:8px 8px max(8px,env(safe-area-inset-bottom,0px))}#ob.dock .obc{max-width:none;max-height:46vh;padding:14px 16px 10px}.obc h2{font-size:18px}.obc p,.obc li,.obc .tp{font-size:14px}}
+#tfd,#tfb{position:fixed;inset:0;z-index:100}#tfd{background:#05070f99;pointer-events:none}#tfb{z-index:101}
+#tfr{position:fixed;z-index:102;pointer-events:none;border:3px solid var(--ac);border-radius:14px;box-shadow:0 0 0 4px #ffffff66}
+@media(prefers-reduced-motion:no-preference){#tfr{animation:tfp 1.3s ease-in-out infinite}.obc{animation:obi .3s ease-out}}
+@keyframes tfp{50%{box-shadow:0 0 0 11px #ffffff00}}@keyframes obi{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:1100px){#ob:not(.m){top:auto;bottom:0;left:0!important;right:0!important;transform:none;width:auto;padding:8px 8px max(8px,env(safe-area-inset-bottom,0px))}.obc{max-width:none;max-height:46vh;padding:14px 16px 10px}.obc h2{font-size:18px}.obc p,.obc li,.obc .tp{font-size:14px}}
 </style></head><body>
 <p class="hint mu">Na wąskim ekranie telefon i stanowisko dyspozytora są jedno pod drugim, a widok sam przewija się tam, gdzie dzieje się akcja. Na szerokim ekranie oba są obok siebie.</p>
 <div class="wrap">
@@ -161,7 +160,7 @@ const BG=['0 Rh−','0 Rh+','A Rh−','A Rh+','B Rh−','B Rh+','AB Rh−','AB R
 
 const S={scr:'login',au:0,fade:0,edit:0,h:[],phone:'+48 600 123 456',loc:1,med:1,nid:3,call:null,chat:[],push:0,vid:0,pos:null,stream:null,tt:'',open:{},vph:'+48600123456',smsv:'',smserr:0,
 form:{id:0,t:'',x:'',k:'del',h:3,err:0},
-notes:[{id:1,t:'Randka – Kraków',x:'Spotkanie z Adamem N. (ok. 29 lat, brunet, wysoki), poznany przez aplikację randkową. Mieszka przy ul. Sieleckiej w Krakowie. Idę do jego mieszkania, planowany powrót ok. 23:30.',k:'del',h:3,until:Date.now()+3*H,on:1},
+notes:[{id:1,t:'Randka',x:'Spotkanie z Pawłem N. (ok. 29 lat, brunet, wysoki), poznany przez aplikację randkową. Mieszka przy ul. Sieleckiej w Krakowie. Idę do jego mieszkania, planowany powrót ok. 23:30.',k:'del',h:3,until:Date.now()+3*H,on:1},
 {id:2,t:'Uber do domu',x:'Jadę Uberem z ul. Warszawskiej na Krakowską. Kierowca: Marek, biała Skoda, KR 4821A. Planowany przyjazd ok. 23:15.',k:'tpl',h:1,until:0,on:0}]};
 const isOn=n=>n.on&&n.until>Date.now();
 const ver=()=>S.phone.replace(/\s+/g,'')===S.vph,dur=h=>h<1?Math.round(h*60)+' min':h+' godz.';
@@ -305,46 +304,70 @@ addEventListener('pointercancel',()=>{if(DR){DR.t.style.transition='';DR.d.style
 setInterval(()=>{$('#ck').textContent=clock();['tm','otm'].forEach(i=>{const e=$('#'+i);if(e&&S.call)e.textContent=mmss(Date.now()-S.call.t0)});purge();const g=S.notes.map(n=>+isOn(n)).join('')+':'+S.notes.length;if(g!=S._g){S._g=g;if(S.scr!='nn')R()}},1000);
 addEventListener("resize",()=>{fit();nm()});fit();R();
 </script>
-<div id="ob" role="dialog" aria-modal="true" aria-labelledby="obt" hidden><div class="obc"><div class="obd" id="obd" role="img"></div><h2 id="obt"></h2><div id="obx"></div><div class="obf"><button class="obb g m" id="obs">Pomiń</button><button class="obb g" id="obr">Powtórz</button><span class="sp"></span><button class="obb g" id="obp">Wstecz</button><button class="obb" id="obn">Dalej</button></div></div></div>
+<div id="tfd" hidden></div><div id="tfb" hidden></div><div id="tfr" hidden></div>
+<div id="ob" role="dialog" aria-labelledby="obt" hidden><div class="obc"><div class="obd"><i id="obi"></i></div><p class="obk" id="obk"></p><h2 id="obt"></h2><div id="obx"></div><div class="obf"><button class="obb g m" id="obs">Zamknij przewodnik</button><span class="sp"></span><button class="obb g" id="obp">Wstecz</button><button class="obb g" id="obr">Zrób to za mnie</button><button class="obb" id="obn">Dalej</button></div></div></div>
 <button id="obo" hidden>Jak to działa?</button>
 <script>
 (()=>{
-const g=id=>document.getElementById(id),o=g('ob'),b=g('obo'),n=g('obn'),p=g('obp'),s=g('obs'),r=g('obr'),t=g('obt'),x=g('obx'),d=g('obd'),B=document.body;
+const g=id=>document.getElementById(id),Q=q=>document.querySelector(q),o=g('ob'),b=g('obo'),n=g('obn'),p=g('obp'),s=g('obs'),r=g('obr'),t=g('obt'),x=g('obx'),k=g('obk'),pr=g('obi'),D=g('tfd'),Bk=g('tfb'),Rg=g('tfr'),B=document.body;
 const N0=S.notes.map(m=>({...m})),P0=[S.phone,S.vph];
-let TM=[],i=0,ret=null;
-const stop=()=>{TM.forEach(clearTimeout);TM=[]},later=(f,ms)=>TM.push(setTimeout(()=>{f();R()},ms));
-function reset(){stop();camOff();Object.assign(S,{scr:'login',au:0,fade:0,edit:0,h:[],phone:P0[0],vph:P0[1],loc:1,med:1,call:null,chat:[],push:0,vid:0,pos:null,tt:'',open:{},smsv:'',smserr:0,form:{id:0,t:'',x:'',k:'del',h:3,err:0},notes:N0.map(m=>({...m,until:m.on?Date.now()+(m.h||3)*H:0}))})}
-const act=id=>{const m=S.notes.find(m=>m.id==id);if(m&&!isOn(m))A.tg(id)};
-const app=(scr,h)=>{reset();S.au=1;S.h=h||['docs'];S.scr=scr};
-const peek=q=>{const e=document.querySelector(q);if(e){const a=scrollX,c=scrollY;e.scrollIntoView({block:'center'});scrollTo(a,c)}};
-const say=(f,m)=>()=>S.chat.push({f,t:m});
+let i=0,seen=null,miss=0,ret=null;
+function reset(){camOff();Object.assign(S,{scr:'login',au:0,fade:0,edit:0,h:[],phone:P0[0],vph:P0[1],loc:1,med:1,call:null,chat:[],push:0,vid:0,pos:null,tt:'',open:{},smsv:'',smserr:0,form:{id:0,t:'',x:'',k:'del',h:3,err:0},notes:N0.map(m=>({...m,until:m.on?Date.now()+(m.h||3)*H:0}))})}
+const nt=id=>S.notes.find(m=>m.id==id),act=id=>{const m=nt(id);if(m&&!isOn(m))A.tg(id)},off=id=>{const m=nt(id);if(m&&isOn(m))A.tg(id)};
+const ph=(c,h)=>{S.au=1;S.scr=c;S.h=h},pp=(c,h)=>{if(S.call)A.end();ph(c,h)};
+const call=()=>{if(!S.call){act(2);run('inc','call')}},cam0=()=>{camOff();S.push=0};
+const K=a=>`<p class="tp">${a}</p>`;
 const T=[
-{t:"Jedna funkcja: pomoc 112 w mObywatelu",h:`<p>Ta strona pokazuje, jak dyspozytor numeru 112 mógłby wspierać dzwoniącego przez aplikację mObywatel. Po lewej jest telefon dzwoniącego, po prawej stanowisko dyspozytora.</p><p>Przewodnik pokaże każdą funkcję na żywo: oba ekrany będą zmieniać się razem z kolejnymi krokami.</p><p class="nt">To koncepcja, a nie oficjalna aplikacja ani usługa administracji publicznej. Wszystkie dane są fikcyjne.</p>`},
-{t:"Notatka, którą dyspozytor zobaczy od razu",f:'p',h:`<p>Zanim wyjdziesz na spotkanie albo wsiądziesz do Ubera, zapisz w notatce, dokąd jedziesz, z kim się spotykasz i jak ta osoba wygląda. Notatka jednorazowa znika po wygaśnięciu, a szablon możesz włączać wielokrotnie. Aktywujesz ją suwakiem na wybrany czas.</p><p class="tp">Na telefonie właśnie włączyła się notatka „Uber do domu”. Możesz też sam przełączać suwaki i rozwijać treść notatek.</p>`,s:()=>{app('notes',['docs','hub']);R();later(()=>act(2),900)}},
-{t:"Numer telefonu zamiast otwierania aplikacji",f:'p',h:`<p>Wpisujesz swój numer i potwierdzasz go kodem SMS. Potem wystarczy zadzwonić na 112 z tego numeru, a system rozpozna Cię i znajdzie Twoje aktywne notatki. Nie musisz otwierać aplikacji. Możesz też dodać dane medyczne, które dyspozytor zobaczy tylko po włączeniu udostępniania.</p><p class="tp">Zmień cyfrę w polu numeru na telefonie: numer przestanie być zweryfikowany i dyspozytor nie zobaczy notatek. Kod SMS w demo to 123456.</p>`,s:()=>{app('hub');act(2);R();peek('#pn')}},
-{t:"Dyspozytor od razu wie, kto dzwoni",f:'o',h:`<p>Ktoś dzwoni na 112 z numeru powiązanego z mObywatelem. Na stanowisku dyspozytora od razu pojawia się rozpoznany dzwoniący, jego aktywne notatki i dane medyczne. Nikt nie musi niczego wpisywać ani szukać.</p><p class="tp">Zobacz po prawej: karta „Notatki bezpieczeństwa” pokazuje obie włączone notatki. Przy połączeniu z innego numeru dyspozytor wyszuka Cię po imieniu i nazwisku.</p>`,s:()=>{app('docs');act(2);run('inc','call')}},
-{t:"Dyspozytor prosi o obraz z kamery",f:'p',h:`<p>Dyspozytor chce zobaczyć, co się dzieje, na przykład w jakim stanie jest poszkodowany albo jak wygląda krwawienie. Prosi o wideo, a na telefonie pojawia się powiadomienie mObywatela. Kamera włączy się dopiero po Twojej zgodzie, a obraz zobaczy tylko dyspozytor.</p><p class="tp">Dotknij powiadomienia na telefonie i zezwól na kamerę. Gdy przeglądarka nie ma dostępu do kamery, zobaczysz podgląd demonstracyjny.</p>`,s:()=>{app('docs');act(2);run('inc','call');later(()=>run('rv'),1200)}},
-{t:"Gdy nie możesz mówić, możesz pisać",f:'po',h:`<p>Agresor jest tuż obok, a Ty ukrywasz się pod łóżkiem? Przesuń suwak „Przesuń, aby napisać (cicho)”. Rozmowa przenosi się na czat, a dyspozytor jednym kliknięciem pobiera Twoją lokalizację.</p><p class="tp">Patrz, jak wiadomości pojawiają się po obu stronach, a lokalizacja trafia na czat. Możesz też sam coś napisać. „Powtórz” odtworzy scenę od początku.</p>`,s:()=>{app('docs');act(2);run('inc','chat');later(say('o','Tu dyspozytor 112. Piszesz, więc nie musisz mówić. Co się dzieje?'),1000);later(say('u','Ktoś włamał się do domu. Ukrywam się pod łóżkiem.'),3000);later(()=>run('rl'),5000);later(say('o','Mam Twoją lokalizację. Pomoc jest w drodze. Pisz, jeśli coś się zmieni.'),6800)}},
-{t:"Teraz Twoja kolej",h:`<p>Wszystko działa naprawdę, więc możesz klikać samodzielnie:</p><ul><li>na telefonie dotknij przycisku 112 na ekranie logowania albo zaloguj się i zarządzaj notatkami,</li><li>po prawej zasymuluj połączenie z numeru telefonu albo „Z innego numeru” i wyszukaj „Jan Kowalski”,</li><li>zakończ zgłoszenie przyciskiem „Zakończ zgłoszenie” i zacznij od nowa.</li></ul><p class="nt">Przewodnik otworzysz ponownie przyciskiem „Jak to działa?” w rogu strony.</p>`}
+{m:1,pre:reset,t:"Pomoc 112 w mObywatelu",h:`<p>Gdy dzwonisz na numer alarmowy 112, dyspozytor ma tylko Twój głos. W tej koncepcji aplikacja mObywatel daje mu więcej: dyspozytor może zobaczyć, co się dzieje, napisać z Tobą, gdy nie możesz mówić, i od razu zobaczyć ważne informacje, które wcześniej zapisano w aplikacji.</p><p class="nt">To prototyp jednej wybranej funkcjonalności aplikacji. Pozostałe funkcje są nieaktywne, a wszystkie prezentowane dane są przykładowe.</p>`},
+{m:1,pre:reset,n:"Zaczynamy",t:"Co zobaczysz na tej stronie",h:`<p>Po lewej jest telefon osoby, która potrzebuje pomocy. Po prawej jest stanowisko dyspozytora, czyli osoby, która odbiera zgłoszenia pod numerem 112. Oba ekrany działają naprawdę i reagują na siebie.</p><p>Pokażemy trzy rzeczy:</p><ul><li>notatki bezpieczeństwa, czyli krótki opis Twojej sytuacji, który dyspozytor zobaczy od razu,</li><li>obraz z kamery, o który może poprosić dyspozytor,</li><li>cichy czat i lokalizację, gdy nie możesz mówić.</li></ul><p>Poprowadzimy Cię krok po kroku. Wystarczy klikać to, co zostanie podświetlone.</p>`},
+{f:'p',q:'[data-a="login"]',c:1,d:['login'],pre:reset,t:"Otwórz aplikację",h:`<p>To ekran startowy aplikacji mObywatel na telefonie. Zaloguj się tak jak zwykle. W tym pokazie logowanie jest udawane.</p>`+K('Kliknij podświetlony przycisk „Zaloguj się”.')},
+{f:'p',q:'.ni[data-v="serv"]',c:1,d:['tab','serv'],pre:()=>pp('docs',[]),t:"Przejdź do usług",h:`<p>Jesteś na ekranie głównym z dokumentami. Pomoc 112 znajdziesz w zakładce „Usługi” w menu na dole ekranu.</p>`+K('Kliknij „Usługi”.')},
+{f:'p',q:'[data-a="go"][data-v="hub"]',c:1,d:['go','hub'],pre:()=>pp('serv',[]),t:"Znajdź Pomoc 112",h:`<p>To lista usług. Szukaj pozycji „Pomoc 112” z czerwonym oznaczeniem NOWE. Tu zaczyna się cała funkcja.</p>`+K('Kliknij „Pomoc 112”.')},
+{f:'p',q:'#pp .scr',pre:()=>pp('hub',['serv']),t:"Tak wygląda Pomoc 112",h:`<p>Na czerwonym tle jest zgłoszenie alarmowe. Przełączniki decydują, co dyspozytor może zobaczyć: Twoją lokalizację i dane medyczne. Poniżej suwaki pozwalają zadzwonić albo napisać cicho do dyspozytora.</p><p>Jeszcze niżej przygotowujesz z wyprzedzeniem trzy rzeczy: notatki bezpieczeństwa, numer telefonu i dane medyczne. Zaczniemy od notatek.</p>`},
+{f:'p',q:'[data-a="go"][data-v="notes"]',c:1,d:['go','notes'],pre:()=>pp('hub',['serv']),t:"Otwórz notatki bezpieczeństwa",h:`<p>Notatka to krótki opis Twojej sytuacji, na przykład dokąd jedziesz Uberem albo z kim się spotykasz. Gdy zadzwonisz na 112, dyspozytor zobaczy ją od razu i nie będzie musiał o to pytać.</p>`+K('Kliknij „Notatki bezpieczeństwa”.')},
+{f:'p',q:'#pp .scr',pre:()=>{pp('notes',['serv','hub']);off(2)},t:"Tak wyglądają Twoje notatki",h:`<p>Każda notatka ma tytuł, treść i przełącznik. Dyspozytor widzi tylko te, które mają włączony przełącznik.</p><p>Są dwa rodzaje notatek. <b>Jednorazowa</b>, jak „Randka”, znika po wygaśnięciu. <b>Szablon</b>, jak „Uber do domu”, zostaje i możesz go włączać za każdym razem, gdy go potrzebujesz. Własną notatkę dodasz przyciskiem „Nowa notatka”.</p>`},
+{f:'p',q:'button.sw[data-v="2"]',c:1,d:['tg',2],pre:()=>{pp('notes',['serv','hub']);off(2)},t:"Włącz notatkę",h:`<p>Włączymy szablon „Uber do domu”. Od tej chwili będzie aktywny przez godzinę, a potem wyłączy się sam.</p>`+K('Kliknij przełącznik przy notatce „Uber do domu”.')},
+{f:'p',q:()=>Q('button.sw[data-v="2"]')?.closest('.nc'),pre:()=>{pp('notes',['serv','hub']);act(2)},t:"Notatka jest aktywna",h:`<p>Zielone tło pokazuje, że notatka działa. Dyspozytor zobaczy ją, gdy zadzwonisz lub napiszesz na 112 z tego telefonu.</p>`},
+{f:'p',q:'#pp [data-a="bk"]',c:1,d:['bk'],pre:()=>{pp('notes',['serv','hub']);act(2)},t:"Wróć do Pomocy 112",h:`<p>Notatki są gotowe. Wracamy do poprzedniego ekranu.</p>`+K('Kliknij strzałkę w lewym górnym rogu telefonu.')},
+{f:'p',q:()=>Q('#pn')?.closest('.gp'),pre:()=>{pp('hub',['serv']);act(2)},t:"Numer telefonu zamiast szukania w aplikacji",h:`<p>Tu wpisujesz swój numer i potwierdzasz go kodem SMS. Gdy później zadzwonisz na 112 z tego numeru, system sam Cię rozpozna. Nie musisz otwierać aplikacji ani niczego klikać.</p><p>Dane medyczne, na przykład grupę krwi, alergie i leki, dodajesz poniżej. Dyspozytor zobaczy je tylko wtedy, gdy włączysz udostępnianie.</p>`},
+{f:'o',q:'#op [data-a="inc"][data-v="call"]',c:1,d:['inc','call'],pre:()=>{pp('hub',['serv']);act(2)},t:"Zadzwoń na 112",h:`<p>Wszystko jest gotowe. Wyobraź sobie, że coś się stało i dzwonisz na 112 ze swojego telefonu. Po prawej widać stanowisko dyspozytora, czyli osoby, która odbiera zgłoszenia. W prawdziwym życiu wystarczy zadzwonić, a tutaj zasymulujemy to przyciskiem.</p>`+K('Kliknij „Z numeru +48 600 123 456”.')},
+{f:'o',q:'#nc',pre:call,t:"Dyspozytor od razu wie, kto dzwoni",h:`<p>System rozpoznał numer telefonu, więc dyspozytor widzi, że dzwoni użytkownik mObywatela. W podświetlonym oknie jest Twoja aktywna notatka. Nikt o nic nie pytał i nie trzeba niczego tłumaczyć, a w nagłej sytuacji liczy się każda sekunda.</p>`},
+{f:'o',q:'#op [data-a="rv"]',c:1,d:['rv'],pre:()=>{call();cam0();ph('hub',['serv'])},t:"Dyspozytor prosi o obraz z kamery",h:`<p>Czasem sam opis nie wystarcza. Dyspozytor chce zobaczyć, w jakim stanie jest poszkodowany albo jak wygląda krwawienie, żeby podpowiedzieć, jak pomóc.</p>`+K('Teraz Ty jesteś dyspozytorem. Kliknij „Poproś o wideo”.')},
+{f:'p',q:'#pp .hn',c:1,d:['go','req'],pre:()=>{call();camOff();ph('hub',['serv']);S.push=1},t:"Powiadomienie na telefonie",h:`<p>Na telefonie pojawiło się powiadomienie z mObywatela: dyspozytor prosi o obraz z kamery. Nic nie włączy się bez Twojej zgody.</p>`+K('Dotknij powiadomienia u góry ekranu telefonu.')},
+{f:'p',q:'#pp [data-a="camok"]',c:1,d:['camok'],pre:()=>{call();camOff();S.push=0;ph('req',['hub'])},t:"Zdecyduj, czy pokazać obraz",h:`<p>Aplikacja zawsze pyta o zgodę. Obraz zobaczy wyłącznie dyspozytor, a transmisję możesz zakończyć w każdej chwili. Przeglądarka może zapytać o dostęp do kamery, a jeśli go nie ma, zobaczysz podgląd demonstracyjny.</p>`+K('Kliknij „Włącz kamerę”.')},
+{f:'p',q:'#pp [data-a="camend"]',c:1,d:['camend'],pre:()=>{call();S.push=0;if(S.scr!='live'){ph('live',['hub']);S.vid='demo'}},t:"Dyspozytor widzi obraz na żywo",h:`<p>Na telefonie trwa transmisja z kamery, a dyspozytor widzi to samo w swoim oknie. Dzięki temu może ocenić sytuację i podpowiedzieć, co robić.</p>`+K('Zakończ transmisję czerwonym przyciskiem z krzyżykiem na dole.')},
+{f:'p',q:'#pp .cs [data-v="chat"]',c:1,d:['go','chat'],pre:()=>{call();cam0();ph('hub',['serv'])},t:"Gdy nie możesz mówić",h:`<p>Czasem nie da się rozmawiać głośno, na przykład gdy agresor jest tuż obok, a Ty ukrywasz się pod łóżkiem. Wtedy możesz pisać z dyspozytorem. Zielony pasek na górze pokazuje, że zgłoszenie trwa.</p>`+K('Kliknij „Czat” na zielonym pasku.')},
+{f:'p',q:'#pp .scr2',o:1,pre:()=>{call();cam0();ph('chat',['hub'])},t:"Napisz do dyspozytora",h:`<p>To czat z dyspozytorem. Wpisz wiadomość na dole i wyślij ją, a po prawej od razu pojawi się u dyspozytora. Przyciskiem z pinezką możesz wysłać swoją lokalizację.</p><p>Spróbuj: napisz coś i zobacz, co dzieje się po prawej. Gdy skończysz, kliknij „Dalej”.</p>`},
+{f:'o',q:'#op [data-a="rl"]',c:1,d:['rl'],pre:()=>{call();cam0();ph('chat',['hub'])},t:"Dyspozytor pobiera lokalizację",h:`<p>Dyspozytor nie musi pytać, gdzie jesteś. Jeśli zezwolisz na lokalizację w aplikacji, może ją pobrać jednym kliknięciem.</p>`+K('Kliknij „Pobierz lokalizację”.')},
+{f:'p',q:'#pp .msgs',pre:()=>{call();cam0();ph('chat',['hub']);if(!S.pos)A.rl()},t:"To wszystko",h:`<p>Na czacie pojawiła się mapa z pinezką, więc dyspozytor wie, gdzie jesteś, i może wysłać pomoc.</p><p>Znasz już całą funkcję: notatki, numer telefonu, obraz z kamery, czat i lokalizację. Po zamknięciu przewodnika demo zacznie się od początku i możesz klikać samodzielnie, na przykład zasymulować połączenie „Z innego numeru”. Dyspozytor wyszuka wtedy użytkownika po nazwisku, np. „Jan Kowalski”.</p><p class="nt">Przewodnik otworzysz ponownie przyciskiem „Jak to działa?” w rogu strony.</p>`}
 ];
 const L=T.length-1;
-function go(k){
-stop();i=k;const e=T[i];
-o.classList.toggle('dock',i>0);o.setAttribute('aria-modal',i==0);document.documentElement.style.overflow=i?'':'hidden';
-t.textContent=e.t;x.innerHTML=e.h;d.innerHTML=T.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('');d.setAttribute('aria-label','Krok '+(i+1)+' z '+T.length);
-p.hidden=!i;s.hidden=i==L;r.hidden=!i||i==L;n.textContent=i?i==L?'Zakończ przewodnik':'Dalej':'Pokaż mi';
-B.classList.toggle('tf-p',/p/.test(e.f||''));B.classList.toggle('tf-o',/o/.test(e.f||''));
-if(e.s)e.s();else{reset();R()}
-if(e.f=='p'||e.f=='o')pane(e.f);
-o.querySelector('.obc').scrollTop=0;n.focus({preventScroll:true})}
-function show(){ret=document.activeElement;o.hidden=false;b.hidden=true;go(0)}
-function hide(){stop();o.hidden=true;b.hidden=false;B.classList.remove('tf-p','tf-o');document.documentElement.style.overflow='';reset();R();(ret&&ret!==B&&document.contains(ret)?ret:b).focus()}
-n.onclick=()=>i<L?go(i+1):hide();p.onclick=()=>go(i-1);r.onclick=()=>go(i);s.onclick=hide;b.onclick=show;
-o.addEventListener('keydown',e=>{
-if(e.key=='Escape')return hide();
-if(e.key=='ArrowRight'&&i<L)go(i+1);
-if(e.key=='ArrowLeft'&&i)go(i-1);
-if(e.key=='Tab'&&!i){const f=[...o.querySelectorAll('button:not([hidden])')],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement==a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement==z){e.preventDefault();a.focus()}}});
+const el=()=>{const e=T[i];try{return !e.q?null:typeof e.q=='function'?e.q():Q(e.q)}catch(_){return null}};
+function tick(){
+if(o.hidden)return;const e=T[i],a=el();
+if(!a){Rg.hidden=true;D.style.clipPath=Bk.style.clipPath='none';if(e.q&&++miss%12==0&&miss<=36){e.pre&&e.pre();R()}return}
+miss=0;
+if(seen!==a){seen=a;a.scrollIntoView({block:'nearest'});const z=a.getBoundingClientRect(),lim=innerHeight-(matchMedia('(max-width:1100px)').matches?o.firstElementChild.offsetHeight+24:12);if(z.bottom>lim)scrollBy(0,z.bottom-lim)}
+const v=a.getBoundingClientRect(),P=6,X1=v.left-P,Y1=v.top-P,X2=v.right+P,Y2=v.bottom+P,hole=`polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${X1}px ${Y1}px,${X1}px ${Y2}px,${X2}px ${Y2}px,${X2}px ${Y1}px,${X1}px ${Y1}px)`;
+D.style.clipPath=hole;Bk.style.clipPath=e.c||e.o?hole:'none';
+Object.assign(Rg.style,{left:X1+'px',top:Y1+'px',width:X2-X1+'px',height:Y2-Y1+'px'});Rg.hidden=false}
+function go(j){
+i=j;const e=T[i];seen=null;miss=0;
+if(e.pre)e.pre();R();
+o.className=e.m?'m':'';o.setAttribute('aria-modal',!!e.m);B.classList.toggle('tf-p',e.f=='p');B.classList.toggle('tf-o',e.f=='o');document.documentElement.style.overflow=e.m?'hidden':'';
+k.textContent='Krok '+(i+1)+' z '+T.length;pr.style.width=(i+1)/T.length*100+'%';t.textContent=e.t;x.innerHTML=e.h;
+p.hidden=!i;r.hidden=!e.c;n.hidden=!!e.c;n.textContent=e.n||(i==L?'Zakończ przewodnik':'Dalej');
+o.hidden=D.hidden=Bk.hidden=false;
+if(e.f)pane(e.f);
+o.querySelector('.obc').scrollTop=0;(e.c?r:n).focus({preventScroll:true});tick()}
+function show(){ret=document.activeElement;b.hidden=true;go(0)}
+function hide(){o.hidden=D.hidden=Bk.hidden=Rg.hidden=true;b.hidden=false;B.classList.remove('tf-p','tf-o');document.documentElement.style.overflow='';reset();R();(ret&&ret!==B&&document.contains(ret)?ret:b).focus()}
+n.onclick=()=>i<L?go(i+1):hide();p.onclick=()=>go(i-1);s.onclick=hide;b.onclick=show;
+r.onclick=()=>{const at=i;run(...T[i].d);setTimeout(()=>{if(i==at)go(i+1)},160)};
+document.addEventListener('click',ev=>{if(o.hidden||!T[i].c)return;const a=el(),at=i;if(a&&a.contains(ev.target))setTimeout(()=>{if(i==at)go(i+1)},160)});
+document.addEventListener('keydown',e=>{if(o.hidden)return;if(e.key=='Escape'){hide();return}
+if(e.key=='Tab'&&T[i].m){const f=[...o.querySelectorAll('button:not([hidden])')],a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement==a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement==z){e.preventDefault();a.focus()}}});
+setInterval(tick,100);
 show();
 })();
 </script></body></html>
