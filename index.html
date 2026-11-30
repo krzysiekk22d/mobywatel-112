@@ -118,6 +118,10 @@ input,textarea,select{width:100%;border:1px solid var(--ln);border-radius:14px;p
 .lb{margin:0 24px;height:54px;border-radius:16px;background:#1b8cff;color:#05285f;font-size:18px;font-weight:600;text-align:center;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px #0a1a6a66}
 .lf{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:16px 24px 34px;font-size:13px;line-height:1.3}.lf button{flex:1;font-size:13px;font-weight:700;letter-spacing:-.1px}.lf span{flex:none;white-space:nowrap}
 .phone.lgn::after{background:#fff}
+.l112{margin:0 24px 12px;padding:10px 16px;border-radius:16px;background:#fff;color:#a5122b;display:flex;align-items:center;gap:12px;box-shadow:0 6px 20px #0a1a6a40}.l112 b{display:block;font-size:17px;font-weight:700}.l112 small{color:#8a3140;font-size:12px}
+.sd{position:relative;height:64px;border-radius:32px;background:#0000004d;border:1px solid #ffffff59;overflow:hidden;--p:0}
+.sk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:56px;font-weight:700;font-size:15px;line-height:1.15;text-align:center;opacity:calc(1 - var(--p)*1.5);pointer-events:none}
+.st{position:absolute;top:3px;left:calc(3px + var(--p)*(100% - 62px));width:56px;height:56px;border-radius:50%;background:#fff;color:#a5122b;display:grid;place-items:center;touch-action:none;cursor:grab;transition:left .2s}
 .fin{animation:fin .28s ease-out}@keyframes fin{from{opacity:0}}
 .stk .wrap{grid-template-columns:minmax(0,1fr);gap:24px;padding:10px 0 4px}.stk .dev{margin:0 auto}.stk .hint{display:block}
 .cm .bz{padding:10px;border-width:2px;border-radius:14px}.cm .bz::after{top:2px}.cm .wt{display:none}.cm .scrn{height:calc((var(--mw) - 24px)*.75);padding:30px 6px 6px}.cm .ob{grid-template-columns:minmax(0,1fr)}.cm .neck{width:90px;height:44px}.cm .base{width:170px}
@@ -138,7 +142,7 @@ const H=36e5,MED={g:'A Rh+',a:'penicylina',c:'cukrzyca typu 1',l:'insulina',k:'J
 const medl=(m=MED)=>[['Grupa krwi',m.g],['Alergie',m.a],['Choroby przewlekłe',m.c],['Przyjmowane leki',m.l],['Kontakt ICE',m.k]].map(([a,b])=>[a,esc(b)||'—']);
 const BG=['0 Rh−','0 Rh+','A Rh−','A Rh+','B Rh−','B Rh+','AB Rh−','AB Rh+','nie wiem'];
 
-const S={scr:'login',fade:0,edit:0,h:[],phone:'+48 600 123 456',loc:1,med:1,nid:3,call:null,chat:[],push:0,vid:0,pos:null,stream:null,tt:'',open:{},
+const S={scr:'login',au:0,fade:0,edit:0,h:[],phone:'+48 600 123 456',loc:1,med:1,nid:3,call:null,chat:[],push:0,vid:0,pos:null,stream:null,tt:'',open:{},
 form:{t:'',x:'',m:'once',h:3,err:0},
 notes:[{id:1,t:'Randka – Kraków',x:'Spotkanie z Adamem N. (ok. 29 lat, brunet, wysoki), poznany przez aplikację randkową. Mieszka przy ul. Sieleckiej w Krakowie. Idę do jego mieszkania, planowany powrót ok. 23:30.',m:'multi',h:3,until:Date.now()+3*H,on:1},
 {id:2,t:'Uber do domu',x:'Jadę Uberem z ul. Warszawskiej na Krakowską. Kierowca: Marek, biała Skoda, KR 4821A. Planowany przyjazd ok. 23:15.',m:'multi',h:1,until:0,on:0}]};
@@ -154,6 +158,8 @@ const lg='<span class="lg"></span>',PU='#b45cff',STUB='<p class="pd mu">Ten ekra
 const hd=t=>`<div class="hd">${lg}</div><h2 class="ti">${t}</h2>`;
 const bar=(t,r='')=>`<div class="bar"><button data-a="bk">${I('back',24)}</button>${t}<span style="flex:1"></span>${r}</div>`;
 
+const sld=(k,i,t)=>`<div class="sd" data-k="${k}"><span class="sk">${t}</span><button class="st" aria-label="${t}">${I(i,24)}</button></div>`;
+const SDS=()=>S.call?'<div class="gp pd"><b style="font-weight:600">Zgłoszenie do 112 trwa</b></div>':sld('call','phone','Przesuń, aby zadzwonić')+sld('chat','chat','Przesuń, aby napisać (cicho)');
 const VER='4.94.0 (6736)',greet=()=>{const h=new Date().getHours();return h>=5&&h<18?'Dzień dobry!':'Dobry wieczór!'};
 let FL=0;const FN=48;
 function flagGeo(t){
@@ -166,14 +172,15 @@ const flagHTML=t=>flagGeo(t).map(([p,c])=>`<polygon points="${p}" style="color:$
 function flagTick(ms){const g=$('#fl');if(!g){FL=0;return}const k=g.children;flagGeo(ms/1e3).forEach(([p,c],i)=>{k[i].setAttribute('points',p);k[i].style.color=c});FL=requestAnimationFrame(flagTick)}
 
 const P={
-login:()=>`<div class="lo"><svg class="lbg" viewBox="0 0 389 848" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><defs><linearGradient id="gpole" x1="0" x2="1"><stop offset="0" stop-color="#f6f8ff"/><stop offset=".5" stop-color="#d5daf8"/><stop offset="1" stop-color="#8e92d8"/></linearGradient><radialGradient id="gball" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9fa6e8"/></radialGradient><linearGradient id="gfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".9"/><stop offset=".8" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient><mask id="mfade" maskUnits="userSpaceOnUse" x="0" y="0" width="389" height="848"><rect width="389" height="848" fill="url(#gfade)"/></mask></defs><rect x="322" y="206" width="25" height="650" fill="url(#gpole)" mask="url(#mfade)"/><circle cx="334.5" cy="200" r="8" fill="url(#gball)"/><g id="fl">${flagHTML(performance.now()/1e3)}</g></svg><div class="sb"><span>${clock()}</span><span>${SI}</span></div><div class="lh">${lg}<b>mObywatel</b></div><h2 class="lw">${greet()}</h2><p class="lq">Zaloguj się do aplikacji.</p><span class="lt">Prototyp koncepcji · dane fikcyjne</span><button class="lb" data-a="login">Zaloguj się</button><div class="lf"><button data-a="stub">Więcej o Krajowym Planie Odbudowy</button><span>wersja ${VER.replace(' ','<br>')}</span></div></div>`,
+login:()=>`<div class="lo"><svg class="lbg" viewBox="0 0 389 848" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><defs><linearGradient id="gpole" x1="0" x2="1"><stop offset="0" stop-color="#f6f8ff"/><stop offset=".5" stop-color="#d5daf8"/><stop offset="1" stop-color="#8e92d8"/></linearGradient><radialGradient id="gball" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9fa6e8"/></radialGradient><linearGradient id="gfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".9"/><stop offset=".8" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient><mask id="mfade" maskUnits="userSpaceOnUse" x="0" y="0" width="389" height="848"><rect width="389" height="848" fill="url(#gfade)"/></mask></defs><rect x="322" y="206" width="25" height="650" fill="url(#gpole)" mask="url(#mfade)"/><circle cx="334.5" cy="200" r="8" fill="url(#gball)"/><g id="fl">${flagHTML(performance.now()/1e3)}</g></svg><div class="sb"><span>${clock()}</span><span>${SI}</span></div><div class="lh">${lg}<b>mObywatel</b></div><h2 class="lw">${greet()}</h2><p class="lq">Zaloguj się do aplikacji.</p><span class="lt">Prototyp koncepcji · dane fikcyjne</span><button class="l112" data-a="pre">${I('phone',26)}<span><b>Pomoc 112</b><small>Zadzwoń lub napisz, bez logowania</small></span></button><button class="lb" data-a="login">Zaloguj się</button><div class="lf"><button data-a="stub">Więcej o Krajowym Planie Odbudowy</button><span>wersja ${VER.replace(' ','<br>')}</span></div></div>`,
 docs:()=>`<div class="hd">${lg}<b class="tt">Dokumenty</b><span class="ic2">${I('bot',24)}${I('mail',24)}${I('bell',24)}<i class="dot"></i></span></div><div class="wl"><div class="dc d1">mDowód<i class="em">PL</i></div><div class="dc d2">mPrawo jazdy<i class="em">PL</i></div></div><button class="lk" data-a="stub">Zarządzaj</button><button class="fab" data-a="stub">${I('plus',22)} Dodaj dokument</button>`,
 serv:()=>`${hd('Usługi')}<button class="lk" data-a="stub" style="align-self:flex-end">Dostosuj widok</button><div class="sh" style="margin-top:4px">Ochrona danych</div><div class="gp">${li('shield','Zastrzeż PESEL','x',PU)}${li('doc','Zastrzeż dokument','x',PU)}${li('globe','Bezpieczeństwo w sieci','x',PU)}${li('user','Sprawdź dowód osobisty','x',PU)}${li('shield','Sprawdź PESEL','x',PU)}</div><div class="sh">Bezpieczeństwo</div><div class="gp">${li('shield','Szkolenie obronne','x','var(--rd)')}${li('phone','Pomoc 112<span class="nw">NOWE</span>','hub','var(--rd)','Wideo, czat i notatki dla dyspozytora')}</div>`,
 qr:()=>hd('Kod QR')+STUB,
 search:()=>hd('Szukaj')+STUB,
 more:()=>`${hd('Więcej')}<div class="sh">Twoje dane</div><div class="gp">${li('user','Dane kontaktowe','x','var(--tx)')}${li('doc','Dane adresu zameldowania','x','var(--tx)')}${li('user','Dane paszportowe','x','var(--tx)')}${li('heart','Dane medyczne<span class="nw">NOWE</span>','med','var(--tx)')}</div><div class="sh">Ustawienia</div><div class="gp">${li('shield','Zmień hasło','x','var(--tx)')}${li('bell','Powiadomienia','x','var(--tx)')}</div><div class="gp" style="margin-top:16px"><button class="li" data-a="logout"><span style="color:var(--rd)">${I('out',26)}</span><div><b style="color:var(--rd)">Wyloguj się</b></div></button></div>`,
+sos:()=>`${bar('Pomoc 112')}<div class="ca"><b style="font-size:19px">Zgłoszenie alarmowe</b><small>Nie musisz się logować. Połączysz się z dyspozytorem 112 z tego telefonu.</small>${SDS()}<small>Gdy nie możesz mówić, napisz do dyspozytora. Lokalizacja zostanie wysłana od razu.</small></div><p class="pd mu">Dzwoniąc lub pisząc z numeru powiązanego z mObywatelem, dyspozytor od razu zobaczy Twoje aktywne notatki i dane medyczne.</p>`,
 hub:()=>{const a=S.notes.filter(isOn);return `${bar('Pomoc 112')}
-<div class="ca"><b style="font-size:19px">Zgłoszenie alarmowe</b><div class="gp">${rw('Notatka bezpieczeństwa',a.length?esc(a.map(n=>n.t).join(', ')):'brak aktywnej notatki')}${rw('Lokalizacja','dyspozytor może ją pobrać',sw(S.loc,'tl'))}${rw('Dane medyczne','powiązane z numerem',sw(S.med,'tm'))}</div><button class="bn" data-a="inc" data-v="call">${I('phone')} Zadzwoń na 112</button><button class="bn g" data-a="inc" data-v="chat">${I('chat')} Napisz do 112 (cicho)</button><small>Gdy nie możesz mówić, napisz do dyspozytora. Lokalizacja zostanie wysłana od razu.</small></div>
+<div class="ca"><b style="font-size:19px">Zgłoszenie alarmowe</b><div class="gp">${rw('Notatka bezpieczeństwa',a.length?esc(a.map(n=>n.t).join(', ')):'brak aktywnej notatki')}${rw('Lokalizacja','dyspozytor może ją pobrać',sw(S.loc,'tl'))}${rw('Dane medyczne','powiązane z numerem',sw(S.med,'tm'))}</div>${SDS()}<small>Gdy nie możesz mówić, napisz do dyspozytora. Lokalizacja zostanie wysłana od razu.</small></div>
 <div class="gp" style="margin-top:14px">${li('doc','Notatki bezpieczeństwa','notes','var(--ac)','Aktywne: '+a.length+' z '+S.notes.length)}</div>
 <div class="sh">Numer powiązany z 112</div><div class="gp pd"><input id="pn" value="${esc(S.phone)}"><small style="margin-top:6px">Dzwoniąc na 112 z tego numeru, dyspozytor od razu zobaczy aktywne notatki i dane medyczne.</small></div>
 <div class="sh">Dane medyczne</div><div class="gp">${li('heart','Dane medyczne','med','var(--ac)')}</div>
@@ -211,7 +218,7 @@ function R(){
 }
 function O(){
  const c=S.call;let g;
- if(!c)g=`<div class="cd full"><div class="pt">Brak zgłoszeń</div><p class="mu">Zasymuluj połączenie przychodzące na 112:</p><div class="row"><button class="bn sm" data-a="inc" data-v="call">Z numeru ${esc(S.phone)}</button><button class="bn g sm" data-a="inc" data-v="unk">Z innego numeru</button></div></div><div class="cd full"><div class="pt">Jak przejść demo</div><ol class="mu" style="margin:0;padding-left:18px"><li>Na telefonie dotknij „Zaloguj się” (bez hasła), potem wejdź w Usługi, sekcja Bezpieczeństwo, „Pomoc 112”.</li><li>Wejdź w „Notatki bezpieczeństwa”, dodaj albo włącz notatkę, wróć i dotknij „Zadzwoń na 112” lub „Napisz do 112”.</li><li>Tutaj poproś o wideo, pobierz lokalizację i napisz na czacie.</li><li>Aby zacząć od ekranu powitalnego, na telefonie wejdź w Więcej i dotknij „Wyloguj się”.</li></ol></div>`;
+ if(!c)g=`<div class="cd full"><div class="pt">Brak zgłoszeń</div><p class="mu">Zasymuluj połączenie przychodzące na 112:</p><div class="row"><button class="bn sm" data-a="inc" data-v="call">Z numeru ${esc(S.phone)}</button><button class="bn g sm" data-a="inc" data-v="unk">Z innego numeru</button></div></div><div class="cd full"><div class="pt">Jak przejść demo</div><ol class="mu" style="margin:0;padding-left:18px"><li>Na telefonie, jeszcze przed logowaniem, dotknij „Pomoc 112”. Potem przesuń suwak, aby zadzwonić albo napisać cicho.</li><li>Tutaj dyspozytor rozpozna numer i zobaczy aktywne notatki oraz dane medyczne. Może poprosić o wideo, pobrać lokalizację i pisać na czacie.</li><li>Notatki dodasz po zalogowaniu: Usługi, sekcja Bezpieczeństwo, „Pomoc 112”, „Notatki bezpieczeństwa”.</li><li>Aby wrócić do ekranu powitalnego, na telefonie wejdź w Więcej i dotknij „Wyloguj się”.</li></ol></div>`;
  else{
   let L=`<div class="cd"><div class="pt">${I('phone',14)} ${c.via=='chat'?'Zgłoszenie czatem (cicho)':'Połączenie głosowe'} · <span id="otm">${mmss(Date.now()-c.t0)}</span></div><b style="font-size:17px">${c.id?'Anna Kowalska':'Osoba nieznana'}</b><div class="mu">${c.unk?'+48 511 222 333 (nieznany)':esc(S.phone)}</div>`
   +(c.id?`<p style="margin:8px 0 0"><span class="ch">✔ Rozpoznano w mObywatelu</span></p><div class="mu" style="margin-top:4px">Dane przekazane za zgodą użytkownika</div>`:`<p>„Czy ma Pani/Pan mObywatela? Proszę podać imię i nazwisko.”</p><div class="row" style="flex-wrap:nowrap"><input id="q" value="Anna Kowalska"><button class="bn sm" data-a="find">Wyszukaj</button></div>${c.err?'<div class="al">Nie znaleziono. Spróbuj: Anna Kowalska</div>':''}`)+`</div>`,Q='';
@@ -233,9 +240,10 @@ function toast(t){S.tt=t;clearTimeout(S._t);S._t=setTimeout(()=>{S.tt='';R()},22
 
 const A={
  tab:v=>{S.h=[];S.scr=v},
- login:()=>{S.scr='docs';S.h=[];S.fade=1},
- logout:()=>{S.scr='login';S.h=[]},
- go:v=>{if(S.scr=='login')S.scr='docs';if(S.scr!=v){S.h.push(S.scr);S.scr=v}},
+ login:()=>{S.au=1;S.scr='docs';S.h=[];S.fade=1},
+ logout:()=>{S.au=0;S.scr='login';S.h=[]},
+ pre:()=>{S.h=['login'];S.scr='sos'},
+ go:v=>{if(S.scr=='login'){S.scr='docs';S.au=1}if(S.scr!=v){S.h.push(S.scr);S.scr=v}},
  bk:()=>{S.scr=S.h.pop()||'docs'},
  stub:()=>toast('Ten ekran istnieje w prawdziwej aplikacji i nie jest częścią prototypu.'),
  tg:v=>{const n=S.notes.find(n=>n.id==v);if(isOn(n))n.on=0;else{n.on=1;n.used=0;n.until=Date.now()+n.h*H}},
@@ -254,12 +262,17 @@ const A={
  sl:()=>{if(!S.call)return;S.pos='50.0617, 19.9373';S.chat.push({f:'u',t:'Moja lokalizacja: '+S.pos,l:1});pane('o')},
  cs:v=>{if(!S.call)return;const i=$(v=='u'?'#ci':'#oi'),t=i&&i.value.trim();if(t){S.chat.push({f:v,t});if(v=='u'||S.scr=='chat')pane(v=='u'?'o':'p')}},
  qr:v=>{S.chat.push({f:'o',t:v});if(S.scr=='chat')pane('p')},
- end:()=>{camOff();S.call=null;S.push=0;S.chat=[];S.pos=null;S.h=[];S.scr=S.scr=='login'?'login':'docs'}
+ end:()=>{camOff();S.call=null;S.push=0;S.chat=[];S.pos=null;S.h=[];S.scr=S.au?'docs':'login'}
 };
 function run(a,v){if(a=='go'||a=='tab'||a=='bk')S.edit=0;SC=0;const r=A[a]&&A[a](v);R();if(a=='cs'&&!SC){const i=$(v=='u'?'#ci':'#oi');if(i)i.focus()}oscr(a);if(r&&r.then)r.then(R)}
 addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)run(b.dataset.a,b.dataset.v)});
 addEventListener('input',e=>{const t=e.target,v=t.value;if(t.id=='pn'){S.phone=v;O()}if(t.id=='nt'){S.form.t=v;S.form.err=0}if(t.id=='nx'){S.form.x=v;gr(t)}});
-addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.target.id=='ci'||e.target.id=='oi'))run('cs',e.target.id=='ci'?'u':'o')});
+addEventListener('keydown',e=>{if(e.key=='Enter'&&(e.target.id=='ci'||e.target.id=='oi'))run('cs',e.target.id=='ci'?'u':'o');const t=e.target.closest&&e.target.closest('.st');if(t&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){e.preventDefault();const d=t.parentElement,p=Math.max(0,Math.min(1,(+d.style.getPropertyValue('--p')||0)+(e.key=='ArrowRight'?.34:-.34)));d.style.setProperty('--p',p);if(p>=1)run('inc',d.dataset.k)}});
+let DR=null;
+addEventListener('pointerdown',e=>{const t=e.button?0:e.target.closest&&e.target.closest('.st');if(!t)return;const d=t.parentElement,r=d.getBoundingClientRect(),h=t.getBoundingClientRect();DR={d,t,x:e.clientX,p:0,w:r.width-h.width-2*(h.left-r.left)};t.style.transition='none';try{t.setPointerCapture(e.pointerId)}catch(_){}});
+addEventListener('pointermove',e=>{if(DR){DR.p=Math.max(0,Math.min(1,(e.clientX-DR.x)/DR.w));DR.d.style.setProperty('--p',DR.p)}});
+addEventListener('pointerup',()=>{if(!DR)return;const{d,t,p}=DR;DR=null;t.style.transition='';d.style.setProperty('--p',p>.92?1:0);if(p>.92)run('inc',d.dataset.k);else if(p<.05){toast('Przesuń suwak w prawo do końca.');R()}});
+addEventListener('pointercancel',()=>{if(DR){DR.t.style.transition='';DR.d.style.setProperty('--p',0);DR=null}});
 setInterval(()=>{$('#ck').textContent=clock();['tm','otm'].forEach(i=>{const e=$('#'+i);if(e&&S.call)e.textContent=mmss(Date.now()-S.call.t0)})},1000);
 addEventListener("resize",()=>{fit();nm()});fit();R();
 </script></body></html>
