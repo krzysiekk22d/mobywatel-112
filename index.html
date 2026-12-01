@@ -156,6 +156,9 @@ body.ob-blur #tfd{background:rgba(5,7,15,.42);backdrop-filter:blur(10px);-webkit
 @media(max-width:1100px) and (prefers-reduced-motion:no-preference){#ob.ob-up{animation-name:obUpMobile}}
 .cp[disabled]{opacity:.4;cursor:not-allowed}
 .sn.u{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sd .sk{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-left:56px;text-align:center;line-height:1.2}.sd .sk b{font-size:17px}.sd .sk i{font-style:normal;font-size:12px;font-weight:500;opacity:.9}
+.arm{width:100%;min-height:64px;border:0;border-radius:32px;background:#fff;color:#a5122b;display:flex;align-items:center;gap:14px;padding:8px 20px;text-align:left;font-weight:700;font-size:17px}.ca .arm small{display:block;color:#7a0f22;font-weight:500;font-size:12px;margin-top:2px}
+.cl{background:none;border:0;color:#fff;text-decoration:underline;font-size:15px;padding:10px;align-self:center}
 </style></head><body>
 <p class="hint mu">Na wąskim ekranie telefon i stanowisko dyspozytora są jedno pod drugim, a widok sam przewija się tam, gdzie dzieje się akcja. Na szerokim ekranie oba są obok siebie.</p>
 <div class="wrap">
@@ -174,7 +177,7 @@ const medl=(m=MED)=>[['Grupa krwi',m.g],['Alergie',m.a],['Choroby przewlekłe',m
 const DIR=[{n:'Anna Kowalska',a:28,c:'Warszawa'},{n:'Anna Kowalska',a:34,c:'Kraków',me:1},{n:'Anna Kowalska',a:61,c:'Katowice'},{n:'Jan Kowalski',a:29,c:'Gdańsk'},{n:'Jan Kowalski',a:45,c:'Kraków'},{n:'Jan Kowalski',a:72,c:'Poznań'}];
 const BG=['0 Rh−','0 Rh+','A Rh−','A Rh+','B Rh−','B Rh+','AB Rh−','AB Rh+','nie wiem'];
 
-const S={dr:{},ud:null,tu:0,mf:null,scr:'login',au:0,fade:0,edit:0,h:[],phone:'+48 600 123 456',loc:1,med:1,nid:3,call:null,chat:[],push:0,lpush:0,vid:0,pos:null,stream:null,tt:'',open:{},vph:'+48600123456',smsv:'',smserr:0,log:[],nf:0,vq:'Anna Kowalska',qn:{on:0,m:'own',code:''},qd:null,qv:'',qf:0,qe:0,
+const S={arm:0,dr:{},ud:null,tu:0,mf:null,scr:'login',au:0,fade:0,edit:0,h:[],phone:'+48 600 123 456',loc:1,med:1,nid:3,call:null,chat:[],push:0,lpush:0,vid:0,pos:null,stream:null,tt:'',open:{},vph:'+48600123456',smsv:'',smserr:0,log:[],nf:0,vq:'Anna Kowalska',qn:{on:0,m:'own',code:''},qd:null,qv:'',qf:0,qe:0,
 form:{id:0,t:'',x:'',k:'del',h:3,err:0},
 notes:[{id:1,t:'Randka',x:'Spotkanie z Pawłem N. (ok. 29 lat, brunet, wysoki), poznany przez aplikację randkową. Mieszka przy ul. Sieleckiej w Krakowie. Idę do jego mieszkania, planowany powrót ok. 23:30.',k:'del',h:3,until:Date.now()+3*H,on:1},
 {id:2,t:'Uber do domu',x:'Jadę Uberem z ul. Warszawskiej na Krakowską. Kierowca: Marek, biała Skoda, KR 4821A. Planowany przyjazd ok. 23:15.',k:'tpl',h:1,until:0,on:0}]};
@@ -196,8 +199,8 @@ const lg='<span class="lg"></span>',PU='#b45cff',STUB='<p class="pd mu">Ten ekra
 const hd=t=>`<div class="hd">${lg}</div><h2 class="ti">${t}</h2>`;
 const bar=(t,r='')=>`<div class="bar"><button data-a="bk" aria-label="Wstecz">${I('back',24)}</button>${t}<span style="flex:1"></span>${r}</div>`;
 
-const sld=(k,i,t)=>`<div class="sd" data-k="${k}"><span class="sk">${t}</span><button class="st" aria-label="${t}">${I(i,24)}</button></div>`;
-const SDS=()=>S.call?'<div class="gp pd"><b style="font-weight:600">Zgłoszenie do 112 trwa</b></div>':sld('call','phone','Przesuń, aby zadzwonić')+sld('chat','chat','Przesuń, aby napisać (cicho)');
+const sld=(k,i,t,u)=>`<div class="sd" data-k="${k}"><span class="sk"><b>${t}</b><i>${u}</i></span><button class="st" aria-label="${t}. ${u}">${I(i,24)}</button></div>`;
+const SDS=f=>S.call?'<div class="gp pd"><b style="font-weight:600">Zgłoszenie do 112 trwa</b></div>':(f||S.arm)?sld('call','phone','Zadzwoń na 112','przesuń w prawo, aby połączyć')+sld('chat','chat','Napisz do 112 (cicho)','przesuń w prawo, aby wysłać wiadomość')+(f?'':'<button class="cl" data-a="disarm">Anuluj</button><small>Blokada włączy się sama po 10 s bez dotyku.</small>'):'<button class="arm" data-a="arm">'+I('phone',26)+'<span>Zgłoś zagrożenie na 112<small>Dotknij, aby odblokować połączenie lub czat</small></span></button>';
 const LN=()=>S.loc?'Lokalizacja zostanie wysłana od razu.':'Lokalizacja jest wyłączona, więc dyspozytor poprosi Cię o zgodę.';
 const VER='4.94.0 (6736)',greet=()=>{const h=new Date().getHours();return h>=5&&h<18?'Dzień dobry!':'Dobry wieczór!'};
 let FL=0;const FN=48;
@@ -217,7 +220,7 @@ serv:()=>`${hd('Usługi')}<button class="lk" data-a="stub" style="align-self:fle
 qr:()=>hd('Kod QR')+STUB,
 search:()=>hd('Szukaj')+STUB,
 more:()=>`${hd('Więcej')}<div class="sh">Twoje dane</div><div class="gp">${li('user','Dane kontaktowe','x','var(--tx)')}${li('doc','Dane adresu zameldowania','x','var(--tx)')}${li('user','Dane paszportowe','x','var(--tx)')}${li('heart','Dane medyczne<span class="nw">NOWE</span>','med','var(--tx)')}</div><div class="sh">Ustawienia</div><div class="gp">${li('shield','Zmień hasło','x','var(--tx)')}${li('bell','Powiadomienia','x','var(--tx)')}</div><div class="gp" style="margin-top:16px"><button class="li" data-a="logout"><span style="color:var(--rd)">${I('out',26)}</span><div><b style="color:var(--rd)">Wyloguj się</b></div></button></div>`,
-sos:()=>`${bar('Pomoc 112')}<div class="ca"><b style="font-size:19px">Zgłoszenie alarmowe</b><small>Nie musisz się logować. Połączysz się z dyspozytorem 112 z tego telefonu.</small>${SDS()}<small>Gdy nie możesz mówić, napisz do dyspozytora. ${LN()}</small></div><p class="pd mu">Dzwoniąc lub pisząc ze zweryfikowanego numeru powiązanego z mObywatelem, dyspozytor od razu zobaczy Twoje aktywne notatki i dane medyczne.</p>`,
+sos:()=>`${bar('Pomoc 112')}<div class="ca"><b style="font-size:19px">Zgłoszenie alarmowe</b><small>Nie musisz się logować. Połączysz się z dyspozytorem 112 z tego telefonu.</small>${SDS(1)}<small>Gdy nie możesz mówić, napisz do dyspozytora. ${LN()}</small></div><p class="pd mu">Dzwoniąc lub pisząc ze zweryfikowanego numeru powiązanego z mObywatelem, dyspozytor od razu zobaczy Twoje aktywne notatki i dane medyczne.</p>`,
 hub:()=>{const a=S.notes.filter(isOn);return `${bar('Pomoc 112')}
 <div class="ca"><b style="font-size:19px">Zgłoszenie alarmowe</b><div class="gp">${rw('Notatka bezpieczeństwa',!ver()?'numer niezweryfikowany, dyspozytor jej nie zobaczy':a.length?esc(a.map(n=>n.t).join(', ')):'brak aktywnej notatki')}${rw('Lokalizacja',S.loc?'dyspozytor może ją pobrać':'dyspozytor poprosi o zgodę',sw(S.loc,'tl','','Udostępnianie lokalizacji'))}${rw('Dane medyczne','powiązane z numerem',sw(S.med,'tm','','Udostępnianie danych medycznych podczas zgłoszenia'))}</div>${SDS()}<small>Gdy nie możesz mówić, napisz do dyspozytora. ${LN()}</small></div>
 <div class="gp" style="margin-top:14px">${li('doc','Notatki bezpieczeństwa','notes','var(--ac)','Aktywne: '+a.length+' z '+S.notes.length)}</div>
@@ -248,7 +251,7 @@ function fit(){const W=innerWidth,H=innerHeight,d=$('.dev'),m=$('.mon'),z0=Math.
 function nm(){document.querySelectorAll('.nc p').forEach(p=>{const m=p.nextElementSibling,o=!p.classList.contains('cl');p.classList.add('cl');m.hidden=!(p.scrollHeight>p.clientHeight+1);if(o)p.classList.remove('cl')})}
 function gr(t){if(t){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}}
 function R(){
- purge();sync();
+ purge();sync();if(S.arm&&S.scr!='hub')S.arm=0;
  const ae=document.activeElement,fid=ae&&ae.id&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.closest&&(ae.closest('#pp')||ae.closest('#op'))?ae.id:null;let fs=null;try{if(fid&&ae.selectionStart!=null)fs=[ae.selectionStart,ae.selectionEnd]}catch(_){}
  const so=$('#pp .scr'),keep=R.sc===S.scr,st=so&&keep?so.scrollTop:0;
  const sc=S.scr,c=S.call&&(S.call.id||!S.call.unk),m=NV.some(n=>n[0]==sc),lo=sc=='login',bv=S.push&&sc!='req',bl=S.lpush&&sc!='lreq';
@@ -312,6 +315,7 @@ const A={
  qsv:()=>{const d=S.qd;if(!d)return;if(d.m=='own'){if(d.c1.length<6){d.err='Kod musi mieć 6 cyfr.';return}if(d.c1!=d.c2){d.err='Kody nie są takie same.';return}if(/^(\d)\1+$/.test(d.c1)||d.c1=='123456'){d.err='Wybierz kod, którego nie da się łatwo odgadnąć.';return}}S.qn={on:1,m:d.m,code:d.m=='own'?d.c1:''};S.qd=null;S.scr=S.h.pop()||'hub';toast('Szybki dostęp do notatek włączony')},
  qau:()=>{const n=S.qn;if(S.qf>=5)return;if(n.m=='dev'||S.qv==n.code){S.qf=0;S.qv='';S.qe=0;S.scr='notes'}else{S.qf++;S.qv='';S.qe=1}},
  stub:()=>toast('Ten ekran istnieje w prawdziwej aplikacji i nie jest częścią prototypu.'),
+ arm:()=>{S.arm=Date.now()+1e4;setTimeout(()=>{const t=$('#pp .sd .st');if(t)t.focus()},0)},disarm:()=>{S.arm=0},
  tg:v=>{const n=S.notes.find(n=>n.id==v);if(!n)return;if(isOn(n)){if(n.k=='del'){S.ud={n:{...n},i:S.notes.indexOf(n)};toast('Notatka wyłączona i usunięta',1)}n.on=0}else{n.on=1;n.until=Date.now()+n.h*H}},
  del:v=>{const i=S.notes.findIndex(n=>n.id==v);if(i<0)return;S.ud={n:{...S.notes[i]},i};S.notes.splice(i,1);toast('Notatka usunięta',1)},
  undo:()=>{const u=S.ud;S.ud=null;S.tt='';S.tu=0;clearTimeout(S._t);if(u&&!S.notes.some(m=>m.id==u.n.id))S.notes.splice(Math.min(u.i,S.notes.length),0,u.n)},
@@ -325,7 +329,7 @@ const A={
  sv:()=>{const f=S.form,t=f.t.trim(),x=f.x.trim();if(!t||!x){f.err=1;return}const n=f.id&&S.notes.find(n=>n.id==f.id);if(n){const ch=n.h!=f.h,lk=!isOn(n)&&f.k=='del';Object.assign(n,{t,x,k:lk?'tpl':f.k,h:f.h});if(isOn(n)&&ch)n.until=Date.now()+f.h*H;toast(lk?'Zapisano. Wyłączona notatka zostaje szablonem.':'Zapisano zmiany')}else{S.notes.unshift({id:S.nid++,t,x,k:f.k,h:f.h,until:Date.now()+f.h*H,on:1});S.open[S.nid-1]=1;toast('Notatka zapisana i włączona')}S.form={id:0,t:'',x:'',k:'del',h:3,err:0};S.scr=S.h.pop()||'hub'},
  ex:v=>{S.open[v]=!S.open[v]},tl:()=>{S.loc=!S.loc},tm:()=>{S.med=!S.med},
  medit:()=>{S.edit=1;S.mf={...MED,err:null}},mcx:()=>{S.edit=0;S.mf=null},msv:()=>{const g=i=>$('#'+i).value.trim(),f=S.mf=Object.assign(S.mf||{},{g:g('mg'),a:g('ma'),c:g('mc'),l:g('ml'),kn:g('mkn'),kl:g('mkl'),kr:g('mkr'),kt:g('mkt'),err:null}),bad=(k,m)=>{f.err={f:k,m};setTimeout(()=>{const i=$('#m'+k);i&&i.focus()})};if(!f.kn)return bad('kn','Podaj imię osoby najbliższej.');if(!f.kt)return bad('kt','Podaj numer telefonu osoby najbliższej.');if(!/^\+?[\d\s\-()]{9,18}$/.test(f.kt)||f.kt.replace(/\D/g,'').length<9)return bad('kt','Numer telefonu powinien mieć co najmniej 9 cyfr.');const{err,...d}=f;Object.assign(MED,d);S.mf=null;S.edit=0;toast('Zapisano dane medyczne.')},
- inc:v=>{const c0=S.call;if(c0&&!c0.unk){if(v=='chat'){S.h.push(S.scr);S.scr='chat'}else if(!c0.live){c0.live=true;c0.t0=Date.now();sync();toast('Połączono ponownie z 112')}pane('o');return}
+ inc:v=>{S.arm=0;const c0=S.call;if(c0&&!c0.unk){if(v=='chat'){S.h.push(S.scr);S.scr='chat'}else if(!c0.live){c0.live=true;c0.t0=Date.now();sync();toast('Połączono ponownie z 112')}pane('o');return}
   camOff();S.chat=[];S.dr={};S.push=0;S.lpush=0;S.pos=null;S.call={via:v=='chat'?'chat':'call',unk:v=='unk',id:0,live:true,notes:[],med:0,err:0,res:null,sel:null,shown:0,t0:Date.now()};if(v!='unk'){if(ver())ident();else S.call.unv=1}if(v=='chat'){S.h.push(S.scr);S.scr='chat';S.chat.push({f:'u',t:'Potrzebuję pomocy. Nie mogę mówić głośno.'});A.rl(1)}pane('o')},
  find:()=>{const c=S.call;if(!c)return;const e=$('#q'),q=(e?e.value:S.vq).trim();S.vq=q;const w=q.toLowerCase().split(/\s+/).filter(Boolean);c.sel=null;c.shown=0;c.res=w.length>1?DIR.filter(x=>{const nw=x.n.toLowerCase().split(/\s+/);return w.every(s=>nw.includes(s))}):[];c.err=w.length>1?(c.res.length?0:1):2;if(c.err)c.res=null},
  pick:v=>{const c=S.call;if(c){c.sel=+v;c.shown=0}},
@@ -343,6 +347,7 @@ const A={
  end:()=>{camOff();S.call=null;S.push=0;S.lpush=0;S.chat=[];S.dr={};S.pos=null;S.h=[];S.scr=S.au?'docs':'login'}
 };
 function run(a,v){if(a=='go'||a=='tab'||a=='bk')S.edit=0;SC=0;const r=A[a]&&A[a](v);R();if(a=='cs'&&!SC){const i=$(v=='u'?'#ci':'#oi');if(i)i.focus()}if(a=='vs'||a=='qau'||(a=='go'&&S.scr=='qa')){const i=$('#sc')||$('#qc');if(i)i.focus()}oscr(a);if(r&&r.then)r.then(R)}
+addEventListener('pointerdown',e=>{if(S.arm&&e.target.closest&&e.target.closest('.st'))S.arm=Date.now()+1e4},true);
 const MK={mg:'g',ma:'a',mc:'c',ml:'l',mkn:'kn',mkl:'kl',mkr:'kr',mkt:'kt'};
 addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)run(b.dataset.a,b.dataset.v)});
 addEventListener('input',e=>{const t=e.target,v=t.value;if(t.id=='ci'||t.id=='oi')S.dr[t.id]=v;if(MK[t.id]&&S.mf)S.mf[MK[t.id]]=v;if(t.id=='pn'){S.phone=v;t.style.borderColor=(!v||phOk(v))?'':'var(--rd)';const e=$('#pv');if(e)e.innerHTML=pvr();O();vatt()}if(t.id=='sc'){S.smsv=v.replace(/\D/g,'').slice(0,6);t.value=S.smsv;S.smserr=0;const al=t.parentElement&&t.parentElement.querySelector('.al');if(al)al.remove();if(S.smsv.length==6)run('svc')}if(t.id=='qc'){S.qv=v.replace(/\D/g,'').slice(0,6);t.value=S.qv;if(S.qv.length==6)run('qau')}if(t.id=='qc1'||t.id=='qc2'){const d=S.qd;if(d){const k=t.id=='qc1'?'c1':'c2';d[k]=v.replace(/\D/g,'').slice(0,6);t.value=d[k]}}if(t.id=='q')S.vq=v;if(t.id=='nt'){S.form.t=v;S.form.err=0}if(t.id=='nx'){S.form.x=v;gr(t)}});
@@ -352,7 +357,7 @@ addEventListener('pointerdown',e=>{const t=e.button?0:e.target.closest&&e.target
 addEventListener('pointermove',e=>{if(DR){DR.p=Math.max(0,Math.min(1,(e.clientX-DR.x)/DR.w));DR.d.style.setProperty('--p',DR.p)}});
 addEventListener('pointerup',()=>{if(!DR)return;const{d,t,p}=DR;DR=null;t.style.transition='';d.style.setProperty('--p',p>.92?1:0);if(p>.92)run('inc',d.dataset.k);else if(p<.05){toast('Przesuń suwak w prawo do końca.');R()}});
 addEventListener('pointercancel',()=>{if(DR){DR.t.style.transition='';DR.d.style.setProperty('--p',0);DR=null}});
-setInterval(()=>{$('#ck').textContent=clock();document.querySelectorAll('#pp .sb>span:first-child').forEach(e=>e.textContent=clock());['tm','otm'].forEach(i=>{const e=$('#'+i);if(e&&S.call)e.textContent=mmss(Date.now()-S.call.t0)});purge();const g=S.notes.map(n=>+isOn(n)).join('')+':'+S.notes.length+':'+(S.scr=='notes'?S.notes.filter(isOn).map(left).join(','):'');if(g!=S._g){S._g=g;if(S.scr!='nn')R()}},1000);
+setInterval(()=>{$('#ck').textContent=clock();if(S.arm&&!DR&&Date.now()>S.arm){S.arm=0;R()}document.querySelectorAll('#pp .sb>span:first-child').forEach(e=>e.textContent=clock());['tm','otm'].forEach(i=>{const e=$('#'+i);if(e&&S.call)e.textContent=mmss(Date.now()-S.call.t0)});purge();const g=S.notes.map(n=>+isOn(n)).join('')+':'+S.notes.length+':'+(S.scr=='notes'?S.notes.filter(isOn).map(left).join(','):'');if(g!=S._g){S._g=g;if(S.scr!='nn')R()}},1000);
 addEventListener("resize",()=>{fit();nm()});fit();R();
 </script>
 <div id="tfd" hidden></div><div id="tfb" hidden></div><div id="tfr" hidden></div>
@@ -365,7 +370,7 @@ const N0=S.notes.map(m=>({...m})),P0=[S.phone,S.vph],M0={...MED};
 let i=0,seen=null,miss=0,ret=null,revealT=null;
 function clearReveal(){if(revealT){clearTimeout(revealT);revealT=null}o.classList.remove('ob-up');D.classList.remove('ob-fade');Rg.classList.remove('ob-fade')}
 function syncBlur(){B.classList.toggle('ob-blur',!o.hidden&&(i===0||i===1))}
-function reset(){camOff();clearTimeout(S._t);Object.keys(MED).forEach(k=>delete MED[k]);Object.assign(MED,M0);Object.assign(S,{mf:null,dr:{},ud:null,tu:0,nid:3,scr:'login',au:0,fade:0,edit:0,h:[],phone:P0[0],vph:P0[1],loc:1,med:1,call:null,chat:[],push:0,lpush:0,vid:0,pos:null,tt:'',open:{},smsv:'',smserr:0,log:[],nf:0,vq:'Anna Kowalska',qn:{on:0,m:'own',code:''},qd:null,qv:'',qf:0,qe:0,form:{id:0,t:'',x:'',k:'del',h:3,err:0},notes:N0.map(m=>({...m,until:m.on?Date.now()+(m.h||3)*H:0}))})}
+function reset(){camOff();clearTimeout(S._t);Object.keys(MED).forEach(k=>delete MED[k]);Object.assign(MED,M0);Object.assign(S,{arm:0,mf:null,dr:{},ud:null,tu:0,nid:3,scr:'login',au:0,fade:0,edit:0,h:[],phone:P0[0],vph:P0[1],loc:1,med:1,call:null,chat:[],push:0,lpush:0,vid:0,pos:null,tt:'',open:{},smsv:'',smserr:0,log:[],nf:0,vq:'Anna Kowalska',qn:{on:0,m:'own',code:''},qd:null,qv:'',qf:0,qe:0,form:{id:0,t:'',x:'',k:'del',h:3,err:0},notes:N0.map(m=>({...m,until:m.on?Date.now()+(m.h||3)*H:0}))})}
 const nt=id=>S.notes.find(m=>m.id==id),act=id=>{const m=nt(id);if(m&&!isOn(m))A.tg(id)},off=id=>{const m=nt(id);if(m&&isOn(m))A.tg(id)};
 const ph=(c,h)=>{S.au=1;S.scr=c;S.h=h},pp=(c,h)=>{if(S.call)A.end();ph(c,h)};
 const call=()=>{if(!S.call||S.call.unk){if(S.call)A.end();S.nf=0;S.log=[];act(2);run('inc','call')}},cam0=()=>{camOff();S.push=0;S.lpush=0},wc=n=>{if(!(S.call&&S.call.unk)){pp('docs',[]);A.inc('unk')}const c=S.call;if(n>0&&!c.res)A.find();if(n>1&&c.sel==null)A.pick(1);if(n>2&&!c.shown)A.showmed();ph('docs',[])};
@@ -376,7 +381,7 @@ const T=[
 {f:'p',q:'[data-a="login"]',c:1,d:['login'],pre:reset,t:"Otwórz aplikację",h:`<p>To ekran startowy aplikacji mObywatel na telefonie. Zaloguj się tak jak zwykle. W tym pokazie logowanie jest udawane.</p>`+K('Kliknij podświetlony przycisk „Zaloguj się”.')},
 {f:'p',q:'.ni[data-v="serv"]',c:1,d:['tab','serv'],pre:()=>pp('docs',[]),t:"Przejdź do usług",h:`<p>Jesteś na ekranie głównym z dokumentami. Pomoc 112 znajdziesz w zakładce „Usługi” w menu na dole ekranu.</p>`+K('Kliknij „Usługi”.')},
 {f:'p',q:'[data-a="go"][data-v="hub"]',c:1,d:['go','hub'],pre:()=>pp('serv',[]),t:"Znajdź Pomoc 112",h:`<p>To lista usług. Szukaj pozycji „Pomoc 112” z czerwonym oznaczeniem NOWE. Tu zaczyna się cała funkcja.</p>`+K('Kliknij „Pomoc 112”.')},
-{f:'p',q:'#pp .scr',pre:()=>pp('hub',['serv']),t:"Tak wygląda Pomoc 112",h:`<p>Na czerwonym tle jest zgłoszenie alarmowe. Przełączniki decydują, co dyspozytor może zobaczyć: Twoją lokalizację i dane medyczne. Poniżej suwaki pozwalają zadzwonić albo napisać cicho do dyspozytora.</p><p>Jeszcze niżej przygotowujesz z wyprzedzeniem trzy rzeczy: notatki bezpieczeństwa, numer telefonu i dane medyczne. Zaczniemy od notatek.</p>`},
+{f:'p',q:'#pp .scr',pre:()=>pp('hub',['serv']),t:"Tak wygląda Pomoc 112",h:`<p>Na czerwonym tle jest zgłoszenie alarmowe. Przełączniki decydują, co dyspozytor może zobaczyć: Twoją lokalizację i dane medyczne. Poniżej przycisk „Zgłoś zagrożenie na 112” odblokowuje dwa suwaki: zadzwoń albo napisz cicho. Dzięki temu nie uruchomisz alarmu przypadkiem, na przykład gdy tylko dodajesz notatkę.</p><p>Jeszcze niżej przygotowujesz z wyprzedzeniem trzy rzeczy: notatki bezpieczeństwa, numer telefonu i dane medyczne. Zaczniemy od notatek.</p>`},
 {f:'p',q:'[data-a="go"][data-v="notes"]',c:1,d:['go','notes'],pre:()=>pp('hub',['serv']),t:"Otwórz notatki bezpieczeństwa",h:`<p>Notatka to krótki opis Twojej sytuacji, na przykład dokąd jedziesz Uberem albo z kim się spotykasz. Gdy zadzwonisz na 112, dyspozytor zobaczy ją od razu i nie będzie musiał o to pytać.</p>`+K('Kliknij „Notatki bezpieczeństwa”.')},
 {f:'p',q:'#pp .scr',pre:()=>{pp('notes',['serv','hub']);off(2)},t:"Tak wyglądają Twoje notatki",h:`<p>Każda notatka ma tytuł, treść i przełącznik. Dyspozytor widzi tylko te, które mają włączony przełącznik.</p><p>Są dwa rodzaje notatek. <b>Jednorazowa</b>, jak „Randka”, znika po wygaśnięciu. <b>Szablon</b>, jak „Uber do domu”, zostaje i możesz go włączać za każdym razem, gdy go potrzebujesz. Własną notatkę dodasz przyciskiem „Nowa notatka”.</p>`},
 {f:'p',q:'button.sw[data-v="2"]',c:1,d:['tg',2],pre:()=>{pp('notes',['serv','hub']);off(2)},t:"Włącz notatkę",h:`<p>Włączymy szablon „Uber do domu”. Od tej chwili będzie aktywny przez godzinę, a potem wyłączy się sam.</p>`+K('Kliknij przełącznik przy notatce „Uber do domu”.')},
