@@ -1,7 +1,6 @@
-[README.md](https://github.com/user-attachments/files/35715813/README.md)
 # 112 w mObywatelu: wideo, cichy czat i notatki bezpieczeństwa
 
-Klikalna koncepcja **jednej funkcji** aplikacji mObywatel: zgłoszenie alarmowe, w którym dyspozytor 112 może **zobaczyć obraz z kamery** (za zgodą dzwoniącego), **napisać z osobą, która nie może mówić**, i **od razu zobaczyć jej notatki bezpieczeństwa oraz dane medyczne**.
+Klikalna koncepcja **jednej funkcji** aplikacji mObywatel: zgłoszenie alarmowe, w którym dyspozytor 112 może, za zgodą dzwoniącego, **zobaczyć obraz z jego kamery**, **pisać z nim na czacie**, gdy ten nie może mówić, oraz **od razu zobaczyć jego notatki bezpieczeństwa i dane medyczne**.
 
 ### ▶ [Wypróbuj demo](https://krzysiekk22d.github.io/mobywatel-112/)
 
@@ -14,12 +13,12 @@ Klikalna koncepcja **jednej funkcji** aplikacji mObywatel: zgłoszenie alarmowe,
 
 ## Problem
 
-Dyspozytor numeru alarmowego zwykle ma tylko głos dzwoniącego. A w praktyce:
+Dyspozytor numeru alarmowego zwykle ma do dyspozycji tylko głos dzwoniącego. W efekcie:
 
 - nie widzi, w jakim stanie jest poszkodowany ani jak wygląda krwawienie czy pożar,
-- osoba ukrywająca się przed agresorem nie może mówić, ale może pisać,
+- trudno mu pomóc komuś, kto ukrywa się przed agresorem i nie może mówić, choć mógłby pisać,
 - pierwsze sekundy schodzą na pytania: kim jesteś, gdzie jesteś, na co się leczysz,
-- ktoś, kto idzie na spotkanie z nieznajomym albo wsiada do cudzego samochodu, nie ma jak zostawić informacji, które 112 zobaczy od razu, gdy coś się stanie.
+- nie wie nic o osobie, która poszła na spotkanie z nieznajomym albo wsiadła do cudzego samochodu, bo nie miała jak zostawić tych informacji z wyprzedzeniem.
 
 ## Pomysł
 
@@ -27,23 +26,23 @@ Jedna funkcja, „Pomoc 112”, z trzema elementami.
 
 ### 1. Obraz z kamery na prośbę dyspozytora
 
-Dyspozytor prosi o obraz z kamery. Użytkownik dostaje powiadomienie z mObywatela (albo po otwarciu aplikacji od razu widzi ekran ze zgodą), zezwala jednym dotknięciem i pokazuje, co się dzieje. Zawsze za zgodą, obraz widzi tylko dyspozytor, a transmisję można zakończyć w każdej chwili.
+Dyspozytor prosi o obraz z kamery. Użytkownik dostaje powiadomienie z mObywatela (albo po otwarciu aplikacji od razu widzi ekran ze zgodą), zezwala jednym dotknięciem i pokazuje, co się dzieje. Obraz widzi tylko dyspozytor, kamera włącza się wyłącznie za zgodą, a transmisję można zakończyć w każdej chwili.
 
 ### 2. Cichy czat z lokalizacją
 
-Gdy dzwoniący jest tuż obok agresora i nie może mówić, pisze do dyspozytora. Lokalizację da się pobrać jednym kliknięciem. Jeśli użytkownik wyłączył jej udostępnianie, dyspozytor prosi o jednorazową zgodę, a ustawienie w aplikacji zostaje bez zmian.
+Gdy dzwoniący jest tuż obok agresora i nie może mówić, pisze do dyspozytora. Jeśli użytkownik ma włączone udostępnianie lokalizacji, dyspozytor może ją pobrać jednym kliknięciem (przy zgłoszeniu czatem trafia do niego od razu). Jeśli je wyłączył, dyspozytor prosi o zgodę jednorazową, a ustawienie w aplikacji zostaje bez zmian.
 
 ### 3. Notatki bezpieczeństwa i dane medyczne
 
-Krótkie notatki, np. „Jadę Uberem z ul. Warszawskiej na Krakowską, kierowca Marek, biała Skoda” albo „Spotkanie z osobą poznaną przez aplikację randkową, mieszka przy ul. Sieleckiej, planowany powrót ok. 23:30”. Notatka może być jednorazowa albo wielokrotnego użytku i jest aktywna tylko przez wybrany czas. Gdy coś się stanie, wystarczy kilka kliknięć, a cała treść trafia do dyspozytora.
+Użytkownik zapisuje krótkie notatki, np. „Jadę Uberem z ul. Warszawskiej na Krakowską, kierowca Marek, biała Skoda” albo „Spotkanie z osobą poznaną przez aplikację randkową, mieszka przy ul. Sieleckiej, planowany powrót ok. 23:30”. Notatka jest aktywna tylko przez wybrany czas i może być jednorazowa (znika po wygaśnięciu) albo zapisana jako szablon do ponownego użycia. Gdy coś się stanie, wystarczy kilka kliknięć, a cała treść trafia do dyspozytora.
 
-Numer telefonu można powiązać z notatkami i danymi medycznymi (grupa krwi, alergie, choroby, leki, osoba najbliższa). Wtedy **nie trzeba nawet otwierać aplikacji**: wystarczy zadzwonić na 112 ze swojego numeru, a system go rozpoznaje i pokazuje dyspozytorowi aktywne notatki oraz dane medyczne.
+Numer telefonu można powiązać z notatkami i danymi medycznymi (grupa krwi, alergie, choroby przewlekłe, przyjmowane leki, osoba najbliższa). Wtedy **nie trzeba nawet otwierać aplikacji**: wystarczy zadzwonić na 112 ze swojego numeru, a system go rozpoznaje i pokazuje dyspozytorowi aktywne notatki oraz dane medyczne.
 
-Zgłoszenie można też powiązać z użytkownikiem ręcznie: dzwoniący podaje imię i nazwisko, a dyspozytor go wyszukuje. To przydatne, gdy dzwoni się z innego telefonu albo gdy świadek pomaga nieprzytomnej osobie.
+Zgłoszenie można też powiązać z użytkownikiem ręcznie: dzwoniący podaje imię i nazwisko (swoje albo poszkodowanego), a dyspozytor szuka go w systemie. To przydatne, gdy ktoś dzwoni z innego telefonu albo gdy świadek pomaga nieprzytomnej osobie.
 
 ## Jak to ma działać
 
-Diagramy pokazują docelowy przebieg. W demo wszystkie te kroki są symulowane w jednej stronie.
+Diagramy pokazują docelowy przebieg. W demo wszystkie te kroki są symulowane na jednej stronie.
 
 **Rozpoznanie numeru i notatki**
 
@@ -57,7 +56,8 @@ sequenceDiagram
     U->>M: Potwierdza swój numer kodem SMS
     Note over U,D: Później, w sytuacji zagrożenia
     U->>S: Dzwoni na 112 z potwierdzonego numeru
-    S->>S: Rozpoznaje numer i pobiera aktywne notatki oraz dane medyczne
+    S->>M: Pyta o aktywne notatki i dane medyczne dla tego numeru
+    M-->>S: Przekazuje je (dane medyczne tylko, jeśli użytkownik je udostępnia)
     S->>D: Pokazuje dzwoniącego, notatki i dane medyczne
     D->>U: Prowadzi rozmowę bez pytań o podstawowe dane
 ```
@@ -70,60 +70,63 @@ sequenceDiagram
     participant S as System 112
     participant M as mObywatel
     actor U as Użytkownik
+    Note over D,U: Użytkownik rozpoznany po numerze albo wyszukany po imieniu i nazwisku
     D->>S: Prosi o obraz z kamery
     S->>M: Wysyła prośbę
     M->>U: Powiadomienie z pytaniem o zgodę
     U->>M: Zgadza się jednym dotknięciem
-    M-->>D: Obraz na żywo
+    M-->>S: Obraz na żywo
+    S-->>D: Obraz na żywo
     U->>M: Może zakończyć transmisję w każdej chwili
 ```
 
 ## Inspiracja
 
-W Danii dyspozytor może poprosić dzwoniącego o obraz z kamery: wysyła SMS z linkiem, po zgodzie telefon przesyła zabezpieczony obraz na żywo, a link wygasa po zakończeniu zgłoszenia ([pilotaż w Kopenhadze, BMC Emergency Medicine 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8419944)). W grudniu 2022 r. duńskie media pisały, że rozwiązanie objęło cały kraj ([Ingeniøren](https://ing.dk/artikel/alarmcentraler-nu-kan-du-sende-live-video-ulykker-hele-landet-112-264014)). Podobne rozwiązanie działa w Norwegii ([Hjelp 113 Video](https://norskluftambulanse.no/en/the-video-solution-hjelp-113-video)).
+W Danii dyspozytor może poprosić dzwoniącego o obraz z kamery: wysyła SMS z linkiem, po zgodzie telefon przesyła zabezpieczony obraz na żywo, a link wygasa po zakończeniu zgłoszenia ([pilotaż w Kopenhadze, BMC Emergency Medicine 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8419944)). W grudniu 2022 r. portal Ingeniøren pisał, że wideo w połączeniach na 112 działa już w całym kraju ([Ingeniøren](https://ing.dk/artikel/alarmcentraler-nu-kan-du-sende-live-video-ulykker-hele-landet-112-264014)). Podobne rozwiązanie działa w Norwegii ([Hjelp 113 Video](https://norskluftambulanse.no/en/the-video-solution-hjelp-113-video)).
 
-Ten projekt idzie krok dalej niż samo wideo: kanał jest częścią mObywatela (zgoda i rejestr dostępu w jednym miejscu), a obok obrazu są czat z lokalizacją, notatki i dane medyczne. Rozwiązania duńskie mają jedną przewagę: zwykle nie wymagają instalowania aplikacji, bo wystarcza link w SMS-ie. Dlatego dla osób bez mObywatela warto zachować wariant z takim linkiem.
+Ten projekt łączy wideo z czatem, lokalizacją, notatkami i danymi medycznymi w jednej aplikacji, w której użytkownik widzi też, kto przeglądał jego dane. Rozwiązania duńskie mają za to ważną przewagę: nie wymagają aplikacji, bo wystarcza link w SMS-ie. Dlatego dla osób bez mObywatela warto zachować wariant z takim linkiem.
 
 ## Demo: jak je przejść
 
-Strona ma dwa okna: **telefon użytkownika** (po lewej) i **stanowisko dyspozytora** (po prawej). Na wąskim ekranie są jedno pod drugim. Oba działają naprawdę i reagują na siebie.
+Strona ma dwa okna: **telefon użytkownika** (po lewej) i **stanowisko dyspozytora** (po prawej). Na wąskim ekranie są jedno pod drugim. Okna są połączone: to, co zrobisz w jednym, pojawia się w drugim.
 
-Najłatwiej przejść przewodnik „Jak to działa?”, który otwiera się na starcie (przycisk **Zrób to za mnie** wykonuje krok za Ciebie, a po zamknięciu przewodnika wrócisz do niego przyciskiem w rogu strony). Można też klikać samodzielnie:
+Najłatwiej przejść przewodnik, który otwiera się na starcie. Przycisk **Zrób to za mnie** wykonuje krok za Ciebie, **Zamknij przewodnik** kończy go i przywraca stan początkowy demo, a wrócić do niego można przyciskiem **Jak to działa?** w prawym dolnym rogu. Można też klikać samodzielnie:
 
 | Scenariusz | Jak uruchomić | Co zobaczysz |
 | --- | --- | --- |
-| Cichy czat i lokalizacja | Na ekranie logowania dotknij **Pomoc 112** i przesuń suwak **Przesuń, aby napisać (cicho)** | Czat z dyspozytorem. Lokalizacja pobiera się od razu albo po jednorazowej zgodzie |
+| Cichy czat i lokalizacja | Na ekranie logowania dotknij **Pomoc 112** i przesuń suwak **Napisz do 112 (cicho)** | Czat z dyspozytorem. Lokalizacja trafia do niego od razu, bo udostępnianie jest domyślnie włączone |
 | Rozpoznanie numeru i notatki | Po prawej kliknij **Z numeru +48 600 123 456** | Dyspozytor widzi, kto dzwoni, aktywne notatki i dane medyczne, bez pytania o aplikację |
-| Obraz z kamery | Po prawej kliknij **Poproś o wideo** | Powiadomienie na telefonie, ekran zgody, transmisja (z kamery albo podgląd demonstracyjny) |
-| Zerwane połączenie | Na telefonie dotknij **Rozłącz**, po prawej kliknij **Oddzwoń** | Notatki zostają widoczne do końca zgłoszenia |
-| Świadek i dane medyczne | Po prawej kliknij **Z innego numeru (świadek)**, wyszukaj „Anna Kowalska” i wybierz osobę: 34 lata, Kraków | Dane medyczne po ostrzeżeniu o wrażliwości, powiadomienie dla właścicielki i wpis w historii dostępu |
+| Obraz z kamery | Gdy trwa zgłoszenie z numeru, po prawej kliknij **Poproś o wideo**, a na telefonie dotknij powiadomienia i **Włącz kamerę** | Powiadomienie, ekran zgody i transmisja z kamery (przeglądarka zapyta o dostęp) albo podgląd demonstracyjny |
+| Zgoda na lokalizację | Zaloguj się i w **Usługi → Pomoc 112** wyłącz przełącznik **Lokalizacja**, potem po prawej uruchom zgłoszenie z numeru i kliknij **Poproś o zgodę na lokalizację** | Prośba na telefonie i zgoda jednorazowa, a przełącznik zostaje wyłączony |
+| Zerwane połączenie | Przesuń suwak **Zadzwoń na 112** (po dotknięciu **Pomoc 112** na ekranie logowania), na zielonym pasku dotknij **Rozłącz** i **Potwierdź**, a po prawej kliknij **Oddzwoń** | Notatki zostają widoczne do końca zgłoszenia |
+| Świadek i dane medyczne | Po prawej kliknij **Z innego numeru (świadek)**, **Wyszukaj** „Anna Kowalska”, wybierz osobę: 34 lata, Kraków, i kliknij **Pokaż dane medyczne** | Dane medyczne po ostrzeżeniu o wrażliwości, powiadomienie dla właścicielki i wpis w historii dostępu |
 
-Własne notatki dodasz po zalogowaniu: **Usługi → Pomoc 112 → Notatki bezpieczeństwa**. Tam też potwierdzisz numer kodem SMS (w demo: `123456`) i włączysz **Szybki dostęp do notatek**, czyli przycisk na ekranie logowania, który otwiera same notatki (własny kod albo symulacja Face ID).
+Własne notatki dodasz po zalogowaniu (logowanie jest udawane: wystarczy kliknąć **Zaloguj się**): **Usługi → Pomoc 112 → Notatki bezpieczeństwa → Nowa notatka**. Na ekranie **Pomoc 112** są też przełączniki udostępniania lokalizacji i danych medycznych, pole **Numer powiązany z 112** (domyślnie zweryfikowane, a po zmianie numeru potwierdzisz go kodem SMS, w demo: `123456`) oraz **Szybki dostęp do notatek**. Po jego włączeniu na ekranie logowania, pod **Pomoc 112**, pojawia się przycisk otwierający same notatki. Zabezpieczeniem jest własny kod albo kod lub biometria telefonu (w demo symulowane).
 
 ### Czego nie ma w demo
 
-- Prawdziwych połączeń, SMS-ów, logowania, serwera i integracji z systemem 112. Wszystko jest symulacją w jednej stronie, a obraz z kamery nie opuszcza Twojej przeglądarki.
-- Pozostałych funkcji mObywatela. Zakładki i ekrany poza „Pomoc 112” to atrapy.
-- Wariantu, w którym dzwoniący z innego numeru podaje swoje imię i nazwisko, a dyspozytor wysyła mu prośbę o kamerę. Demo pokazuje wyszukiwanie po imieniu i nazwisku tylko dla danych medycznych poszkodowanego.
+- Prawdziwych połączeń, SMS-ów, logowania, serwera ani integracji z systemem 112. Całość działa w przeglądarce, a obraz z kamery (jeśli na niego pozwolisz) nie opuszcza Twojego urządzenia.
+- Prawdziwej lokalizacji. Współrzędne w demo są stałe, a mapa jest atrapą.
+- Pozostałych funkcji mObywatela. Dokumenty, usługi, kod QR i wyszukiwanie to atrapy: dotknięcie pokazuje komunikat, że ekran nie jest częścią prototypu. Poza Pomocą 112 i danymi medycznymi nic tu nie działa.
+- Wariantu, w którym dzwoniący z innego numeru podaje swoje imię i nazwisko, a dyspozytor wysyła mu prośbę o kamerę. Wyszukiwanie po imieniu i nazwisku jest pokazane tylko dla danych medycznych poszkodowanego.
 
 ## Zasady projektowe
 
-- **Dyspozytor proponuje, użytkownik decyduje.** Kamera i lokalizacja zawsze wymagają zgody.
+- **Dyspozytor proponuje, użytkownik decyduje.** Kamera wymaga zgody za każdym razem. Lokalizację dyspozytor może pobrać tylko wtedy, gdy użytkownik ma udostępnianie włączone, a w przeciwnym razie potrzebna jest zgoda jednorazowa.
 - **Minimum danych.** Dyspozytor widzi tylko aktywne notatki oraz dane medyczne, jeśli użytkownik je udostępnia.
 - **Notatki wygasają.** Jednorazowe znikają po upływie czasu. Kopia, którą dyspozytor już zobaczył, zostaje w zgłoszeniu do jego końca, także gdy rozmowa się urwie.
-- **Przejrzystość.** Wyświetlenie danych medycznych jest zapisywane, a właściciel dostaje powiadomienie: kto, gdzie i kiedy je zobaczył (w demo przy wyszukiwaniu po imieniu i nazwisku).
-- **Numer trzeba potwierdzić.** Niezweryfikowany numer nie jest rozpoznawany, więc nie przekazuje notatek.
-- **Brak śledzenia.** Kod demo nie wysyła żadnych danych na serwer.
+- **Przejrzystość.** Wyświetlenie danych medycznych trafia do historii („Kto przeglądał Twoje dane”). Gdy dane przegląda ktoś, kto znalazł użytkownika po imieniu i nazwisku, właściciel dostaje też powiadomienie: kto, gdzie i kiedy je zobaczył.
+- **Numer trzeba potwierdzić.** System nie rozpoznaje numeru, którego użytkownik nie potwierdził kodem SMS, więc dyspozytor nie dostaje wtedy notatek.
 
 ## Ograniczenia i pytania otwarte
 
-1. **Rozpoznanie po numerze.** Kod SMS potwierdza, że numer należy do użytkownika, ale nie że to on z niego dzwoni (podszycie się pod numer, przeniesienie numeru). W produkcji potrzebne byłyby poziomy zaufania, np. pełne dane tylko dla zgłoszeń z aplikacji albo po potwierdzeniu powiadomieniem.
+1. **Rozpoznanie po numerze.** Kod SMS potwierdza, że numer należy do użytkownika, ale nie że to on z niego dzwoni (ktoś inny z jego telefonu, fałszowanie numeru, przejęcie karty SIM). W działającym systemie potrzebne byłyby poziomy zaufania, np. pełne dane tylko dla zgłoszeń z aplikacji albo po potwierdzeniu powiadomieniem.
 2. **Dane wrażliwe i prawo.** Dane o zdrowiu to szczególna kategoria danych w RODO. Trzeba ustalić podstawę prawną, okres przechowywania kopii u dyspozytora i zasady dostępu. Notatki mogą też zawierać dane osób trzecich, więc użytkownik powinien dostać ostrzeżenie, a treść powinna być ograniczona do niezbędnej.
 3. **Nadużycia.** Fałszywe zgłoszenia, notatki wprowadzające w błąd i zbyt szeroki dostęp dyspozytorów do danych wymagają rejestru, limitów i kontroli.
 4. **Tryb cichy.** Powiadomienia, dźwięki i prośby o kamerę nie mogą zdradzić osoby, która się ukrywa.
-5. **Integracja z systemem 112.** Funkcja wymaga współpracy z operatorami systemu powiadamiania ratunkowego i powinna korzystać z istniejących kanałów (np. aplikacji Alarm112), a nie tworzyć kolejnej ścieżki.
-6. **Protokoły dyspozytorów.** W Danii to dyspozytor decyduje, kiedy wideo ma sens, a badacze zwracają uwagę, że wymaga ono dostosowania protokołów. Potrzebne byłyby szkolenia i pilotaż.
-7. **Dostępność.** Czytniki ekranu, polski język migowy, tłumaczenie dla cudzoziemców.
+5. **Integracja z systemem 112.** Funkcja wymaga współpracy z operatorami systemu powiadamiania ratunkowego. Warto ją osadzić w istniejącej infrastrukturze (np. razem z aplikacją Alarm112), zamiast tworzyć kolejną, równoległą ścieżkę.
+6. **Protokoły dyspozytorów.** W pilotażu w Kopenhadze dyspozytorzy sami wybierali, do których zgłoszeń dodać wideo. Autorzy badania piszą, że przy obecnych standardowych protokołach wdrożenie wideo jest trudne i wymaga edukacji. W Polsce potrzebne byłyby szkolenia i pilotaż.
+7. **Dostępność.** Trzeba uwzględnić czytniki ekranu, polski język migowy i tłumaczenie dla cudzoziemców.
 
 ## Pomysły na dalszy rozwój (poza zakresem demo)
 
@@ -150,14 +153,14 @@ Następnie otwórz <http://localhost:8000>.
 
 ## Licencja i zastrzeżenia
 
-Kod jest udostępniony na licencji MIT (zob. [LICENSE](LICENSE)). Licencja nie obejmuje nazwy i logo „mObywatel”, które użyto wyłącznie ilustracyjnie.
+Kod jest udostępniony na licencji MIT (zob. [LICENSE](LICENSE)). Licencja nie obejmuje godła Polski ani nazwy i znaku „mObywatel”, które użyto wyłącznie ilustracyjnie.
 
 To niezależny projekt. Nie jest oficjalną aplikacją ani usługą administracji publicznej i nie jest powiązany z Ministerstwem Cyfryzacji, Centralnym Ośrodkiem Informatyki, MSWiA ani centrami powiadamiania ratunkowego. Wszystkie osoby, numery telefonów, adresy i dane medyczne w demo są fikcyjne.
 
 ## Autor i kontakt
 
-Prototyp powstał na konkurs [mObywatel Challenge](https://mobywatel.ai/). Autor: [@krzysiekk22d](https://github.com/krzysiekk22d). Uwagi i pomysły zostaw w zakładce [Issues](https://github.com/krzysiekk22d/mobywatel-112/issues). Szczególnie mile widziane opinie osób, które pracują w centrach powiadamiania ratunkowego albo obsługują zgłoszenia alarmowe.
+Prototyp powstał na konkurs [mObywatel Challenge](https://mobywatel.ai/). Autor: [@krzysiekk22d](https://github.com/krzysiekk22d). Uwagi i pomysły zostaw w zakładce [Issues](https://github.com/krzysiekk22d/mobywatel-112/issues). Szczególnie mile widziane są opinie osób, które pracują w centrach powiadamiania ratunkowego albo obsługują zgłoszenia alarmowe.
 
 ## English summary
 
-A clickable concept of a single feature in Poland's mObywatel app. During a 112 emergency call the dispatcher can request live video from the caller (with consent), chat silently with a caller who cannot speak, retrieve their location, and instantly see the caller's pre-written safety notes and medical data once the caller's verified phone number is recognised. Inspired by video-assisted 112 calls in Denmark. The demo is a single static HTML page with fictional data: no server, no real calls, and not an official service.
+A clickable concept of a single feature in Poland's mObywatel app. During a 112 emergency call the dispatcher can ask the caller for live video (with consent), chat silently with a caller who cannot speak, retrieve the caller's location, and instantly see the caller's pre-written safety notes and medical data once the caller's verified phone number is recognised. Inspired by video-assisted 112 calls in Denmark. The demo is a single static HTML page with fictional data: no server, no real calls, and not an official service.
