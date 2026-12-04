@@ -94,14 +94,15 @@ Najłatwiej przejść przewodnik, który otwiera się na starcie. Przycisk **Zr�
 
 | Scenariusz | Jak uruchomić | Co zobaczysz |
 | --- | --- | --- |
-| Cichy czat i lokalizacja | Na ekranie logowania dotknij **Pomoc 112** i przesuń suwak **Napisz do 112 (cicho)** | Czat z dyspozytorem. Lokalizacja trafia do niego od razu, bo udostępnianie jest domyślnie włączone |
+| Cichy czat i lokalizacja | Na ekranie logowania dotknij **Pomoc 112** i przesuń suwak **Napisz do 112** | Czat z dyspozytorem. Lokalizacja trafia do niego od razu, bo udostępnianie jest domyślnie włączone |
 | Rozpoznanie numeru i notatki | Po prawej kliknij **Z numeru +48 600 123 456** | Dyspozytor widzi, kto dzwoni, aktywne notatki i dane medyczne, bez pytania o aplikację |
 | Obraz z kamery | Gdy trwa zgłoszenie z numeru, po prawej kliknij **Poproś o wideo**, a na telefonie dotknij powiadomienia i **Włącz kamerę** | Powiadomienie, ekran zgody i transmisja z kamery (przeglądarka zapyta o dostęp) albo podgląd demonstracyjny |
 | Zgoda na lokalizację | Zaloguj się i w **Usługi → Pomoc 112** wyłącz przełącznik **Lokalizacja**, potem po prawej uruchom zgłoszenie z numeru i kliknij **Poproś o zgodę na lokalizację** | Prośba na telefonie i zgoda jednorazowa, a przełącznik zostaje wyłączony |
-| Zerwane połączenie | Przesuń suwak **Zadzwoń na 112** (po dotknięciu **Pomoc 112** na ekranie logowania), na zielonym pasku dotknij **Rozłącz** i **Potwierdź**, a po prawej kliknij **Oddzwoń** | Notatki zostają widoczne do końca zgłoszenia |
+| Notatki do końca zgłoszenia | Gdy trwa zgłoszenie z numeru, zaloguj się i na telefonie wyłącz notatkę **Randka** (**Usługi → Pomoc 112 → Notatki bezpieczeństwa**) | Notatka znika z listy na telefonie, ale dyspozytor nadal ją widzi do końca zgłoszenia |
+| Zakończenie zgłoszenia | Na zielonym pasku dotknij **Rozłącz** i **Potwierdź** (albo po prawej kliknij **Zakończ zgłoszenie**) | Zgłoszenie się kończy, a telefon pokazuje, co dyspozytor widział. Wpis trafia do **Historii udostępnień** |
 | Świadek i dane medyczne | Po prawej kliknij **Z innego numeru (świadek)**, **Wyszukaj** „Anna Kowalska”, wybierz osobę: 34 lata, Kraków, i kliknij **Pokaż dane medyczne** | Dane medyczne po ostrzeżeniu o wrażliwości, powiadomienie dla właścicielki i wpis w historii dostępu |
 
-Własne notatki dodasz po zalogowaniu (logowanie jest udawane: wystarczy kliknąć **Zaloguj się**): **Usługi → Pomoc 112 → Notatki bezpieczeństwa → Nowa notatka**. Na ekranie **Pomoc 112** są też przełączniki udostępniania lokalizacji i danych medycznych, pole **Numer powiązany z 112** (domyślnie zweryfikowane, a po zmianie numeru potwierdzisz go kodem SMS, w demo: `123456`) oraz **Szybki dostęp do notatek**. Po jego włączeniu na ekranie logowania, pod **Pomoc 112**, pojawia się przycisk otwierający same notatki. Zabezpieczeniem jest własny kod albo kod lub biometria telefonu (w demo symulowane).
+Własne notatki dodasz po zalogowaniu (logowanie jest udawane: wystarczy kliknąć **Zaloguj się**): **Usługi → Pomoc 112 → Notatki bezpieczeństwa → Nowa notatka**. Na ekranie **Pomoc 112** są też przełączniki udostępniania lokalizacji i danych medycznych oraz pole **Numer, z którego dzwonisz na 112** (domyślnie zweryfikowane, a po zmianie numeru potwierdzisz go kodem SMS, w demo: `123456`). Na ekranie **Notatki bezpieczeństwa**, w sekcji **Dostęp bez logowania**, włączysz **Szybki dostęp do notatek**: na ekranie logowania, pod **Pomoc 112**, pojawi się wtedy przycisk otwierający same notatki. Zabezpieczeniem jest własny kod albo kod lub biometria telefonu (w demo symulowane).
 
 ### Czego nie ma w demo
 
