@@ -90,7 +90,7 @@ Ten projekt łączy wideo z czatem, lokalizacją, notatkami i danymi medycznymi 
 
 Strona ma dwa okna: **telefon użytkownika** (po lewej) i **stanowisko dyspozytora** (po prawej). Na wąskim ekranie są jedno pod drugim. Okna są połączone: to, co zrobisz w jednym, pojawia się w drugim.
 
-Najłatwiej przejść przewodnik, który otwiera się na starcie. Przycisk **Zrób to za mnie** wykonuje krok za Ciebie, **Zamknij przewodnik** kończy go i przywraca stan początkowy demo, a wrócić do niego można przyciskiem **Jak to działa?** w prawym dolnym rogu. Można też klikać samodzielnie:
+Najłatwiej przejść przewodnik, który otwiera się na starcie. Ma główną ścieżkę (28 kroków) i trzy krótkie dodatki (11 kroków): **Pomoc 112 bez logowania**, **szybki dostęp do notatek** i **wyłączona lokalizacja**. Przycisk **Zrób to za mnie** wykonuje krok za Ciebie, **Zamknij przewodnik** kończy go i przywraca stan początkowy demo, a wrócić do niego można przyciskiem **Jak to działa?** w prawym dolnym rogu. Można też klikać samodzielnie:
 
 | Scenariusz | Jak uruchomić | Co zobaczysz |
 | --- | --- | --- |
